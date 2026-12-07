@@ -46,7 +46,7 @@ const Footer = () => {
                 Munawar
               </h3>
               <p className="text-muted-foreground text-sm sm:text-base">
-                Frontend Developer specializing in React and modern web technologies
+                Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL
               </p>
             </div>
 

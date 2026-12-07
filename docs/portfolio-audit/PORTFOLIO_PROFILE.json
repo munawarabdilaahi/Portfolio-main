@@ -1,0 +1,355 @@
+{
+  "profile": {
+    "full_name": "Munawar Abdullahi Hussein",
+    "professional_title": "Full-Stack Developer",
+    "specialization": "React, TypeScript, PHP, Laravel & MySQL",
+    "location": {
+      "city": "Mogadishu",
+      "country": "Somalia",
+      "timezone": "UTC+3",
+      "remote_availability": "Available for Global Remote & Relocation"
+    },
+    "contact": {
+      "email": "munawarclaahi@gmail.com",
+      "phone": "+252 613697169",
+      "response_time": "< 24 Hours"
+    },
+    "social": {
+      "github": {
+        "url": "https://github.com/munawarabdilaahi",
+        "username": "munawarabdilaahi"
+      },
+      "linkedin": {
+        "url": "https://www.linkedin.com/in/munawar-c-laahi-335453333/",
+        "username": "Munawar Abdullahi"
+      },
+      "twitter": {
+        "url": "https://twitter.com/munawarc78672",
+        "username": "@munawarc78672"
+      },
+      "discord": {
+        "url": "https://discord.com/users/munawar",
+        "username": "munawar"
+      }
+    },
+    "availability": "Available for Freelance & Full-Time Roles"
+  },
+  "professional_summary": "Full-Stack Developer passionate about building modern, scalable, and user-focused web applications. Works across frontend and backend technologies, using React, TypeScript, PHP, Laravel, and MySQL to transform ideas into practical digital solutions.",
+  "skills": {
+    "backend": [
+      {
+        "name": "PHP",
+        "role": "Core Backend Language",
+        "patterns": "OOP, MVC architecture, modern PHP 8+ features, typing, request handling"
+      },
+      {
+        "name": "Laravel",
+        "role": "Backend Framework",
+        "patterns": "Routing, controllers, Eloquent ORM, service providers, middleware, Form Requests"
+      },
+      {
+        "name": "REST API Development",
+        "role": "API Architecture",
+        "patterns": "Resource controllers, JSON responses, status codes, token authentication"
+      },
+      {
+        "name": "Authentication & Authorization",
+        "role": "Security",
+        "patterns": "Session authentication, bearer tokens, policies, gates, role-based access"
+      },
+      {
+        "name": "Validation & Middleware",
+        "role": "Request Pipeline",
+        "patterns": "Custom Form Requests, defensive validation, request filtering, error responses"
+      }
+    ],
+    "database": [
+      {
+        "name": "MySQL & SQL",
+        "role": "Relational Database Management",
+        "patterns": "Normalized relational schemas, primary and foreign keys, indexing"
+      },
+      {
+        "name": "Database Design & Relationships",
+        "role": "Data Modeling",
+        "patterns": "One-to-many, many-to-many, pivot tables, Eloquent relationships"
+      },
+      {
+        "name": "Queries & Joins",
+        "role": "Query Optimization",
+        "patterns": "Complex queries, inner/left joins, aggregation, preventing N+1 queries"
+      }
+    ],
+    "frontend": [
+      {
+        "name": "React",
+        "version": "18.3.1",
+        "patterns": "Custom hooks, component architecture, code splitting, concurrent features"
+      },
+      {
+        "name": "TypeScript",
+        "version": "5.8.3",
+        "patterns": "Strict typing, generics, interfaces, discriminated unions, zero compiler errors"
+      },
+      {
+        "name": "JavaScript (ES6+)",
+        "patterns": "Async/await, DOM APIs, event loop, closures, modern ES features"
+      },
+      {
+        "name": "Tailwind CSS",
+        "version": "3.4.17",
+        "patterns": "Design tokens, responsive utility classes, custom animation config, dark theme"
+      },
+      {
+        "name": "HTML5 & Semantic Markup",
+        "patterns": "Accessible landmarks, ARIA standards, keyboard navigation, skip link"
+      },
+      {
+        "name": "Redux Toolkit & Context API",
+        "patterns": "Deterministic global state flows, slices, persistent storage"
+      },
+      {
+        "name": "React Router DOM",
+        "version": "6.30.1",
+        "patterns": "Client-side routing, layout wrappers, dynamic route detection, scroll reset"
+      }
+    ],
+    "additional_technologies": [
+      "Node.js",
+      "Express.js",
+      "Next.js",
+      "Vue.js",
+      "Java",
+      "C++"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Composer",
+      "npm",
+      "Bun",
+      "Postman",
+      "Docker",
+      "Vercel",
+      "Cloudflare",
+      "Terminal / Command Line",
+      "Vite (SWC)",
+      "ESLint"
+    ]
+  },
+  "education": [
+    {
+      "institution": "University of Somalia",
+      "degree": "Bachelor of Science",
+      "field_of_study": "Computer Science",
+      "dates": "2024–Present",
+      "status": "In Progress",
+      "focus": "Software engineering, algorithms, data structures, and web development"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Frontend Development Certification",
+      "issuer": "Rise Academy",
+      "date": "September 2025",
+      "status": "Verified in portfolio text"
+    },
+    {
+      "name": "Google UX Design Certificate",
+      "issuer": "Google / Coursera",
+      "date": "2025",
+      "status": "Verified in portfolio text"
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "proficiency": "Professional Working Proficiency (Technical & Written)",
+      "status": "Verified"
+    },
+    {
+      "language": "Somali",
+      "proficiency": "Native Proficiency",
+      "status": "Verified"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Som Travel",
+      "category": "Tourism & Booking Platform",
+      "role": "Lead Frontend Developer",
+      "description": "Travel discovery and booking platform showcasing destination packages across Somalia with intuitive search, category filters, and an accessible mobile-first interface.",
+      "outcome": "Delivered interactive multi-destination search and state management using React Context API.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Context API",
+        "Local Storage"
+      ],
+      "github_url": "https://github.com/munawarabdilaahi/Somalia-Travel",
+      "live_url": "https://somalia-travel-ejtd.vercel.app/",
+      "featured": true,
+      "status": "Deployed on Vercel",
+      "type": "Client Application"
+    },
+    {
+      "id": 2,
+      "name": "BizPro",
+      "category": "Business Solutions SaaS",
+      "role": "Frontend Developer & UI Designer",
+      "description": "An all-in-one business growth platform for consulting, creative services, and marketing strategy with drag-and-drop workspace capabilities and persistent client-side storage.",
+      "outcome": "Designed interactive drag-and-drop board with persistent localStorage state.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Drag & Drop API",
+        "Local Storage",
+        "Chakra UI"
+      ],
+      "github_url": "https://github.com/munawarabdilaahi/practice",
+      "live_url": "https://practice-nine-gilt.vercel.app/",
+      "featured": true,
+      "status": "Deployed on Vercel",
+      "type": "Client Application"
+    },
+    {
+      "id": 3,
+      "name": "Dhismo Homes",
+      "category": "PropTech & Data Visuals",
+      "role": "Frontend Developer",
+      "description": "A modern real estate application featuring live weather conditions via OpenWeather API, geolocation-assisted listings, and visual price analytics with Chart.js.",
+      "outcome": "Integrated live weather and geolocation APIs with responsive Chart.js data visualizations.",
+      "technologies": [
+        "React",
+        "OpenWeather API",
+        "Chart.js",
+        "Geolocation",
+        "Tailwind CSS"
+      ],
+      "github_url": "https://github.com/munawarabdilaahi/dhisma-homes",
+      "live_url": "https://dhisma-homes.vercel.app",
+      "featured": true,
+      "status": "Deployed on Vercel",
+      "type": "Integration"
+    },
+    {
+      "id": 4,
+      "name": "FlowPilot",
+      "category": "Automation & Workflows",
+      "role": "Frontend Developer",
+      "description": "A no-code workflow automation interface allowing users to visually structure task routing, send notifications, and monitor operational pipelines.",
+      "outcome": "Built accessible interactive UI for rapid workflow stage construction.",
+      "technologies": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "DOM Manipulation"
+      ],
+      "github_url": "https://github.com/munawarabdilaahi/FlowPilot-project",
+      "live_url": "https://flow-pilot-project-ydqf.vercel.app",
+      "featured": false,
+      "status": "Deployed on Vercel",
+      "type": "Frontend"
+    },
+    {
+      "id": 5,
+      "name": "E-Commerce Store",
+      "category": "Retail & Culinary Products",
+      "role": "Frontend Developer",
+      "description": "A modern online shopping experience featuring dynamic recipe & ingredient catalog search powered by Spoonacular API, Redux cart management, and custom styled components.",
+      "outcome": "Implemented full Redux state cycle for cart management and external API catalog search.",
+      "technologies": [
+        "React",
+        "Redux Toolkit",
+        "Spoonacular API",
+        "Styled Components"
+      ],
+      "github_url": "https://github.com/munawarabdilaahi/e-commerce",
+      "live_url": "https://e-commerce-pi-wheat-55.vercel.app/",
+      "featured": false,
+      "status": "Deployed on Vercel",
+      "type": "Integration"
+    }
+  ],
+  "in_development": [
+    {
+      "name": "Laravel & MySQL Backend Application",
+      "category": "Full-Stack Web Software",
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST API",
+        "Authentication",
+        "Eloquent ORM"
+      ],
+      "status": "Approaching Production Readiness",
+      "description": "Substantial backend web application built with clean MVC architecture, RESTful API endpoints, request validation, and database normalization."
+    }
+  ],
+  "website": {
+    "domain": "https://munawar.dev",
+    "pages": [
+      {
+        "path": "/",
+        "name": "Home",
+        "purpose": "Hero value proposition, process workflow, selected projects, tech foundation preview, contact callout"
+      },
+      {
+        "path": "/about",
+        "name": "About",
+        "purpose": "Personal background, education credentials, career goals, personal values, spoken languages"
+      },
+      {
+        "path": "/projects",
+        "name": "Projects",
+        "purpose": "Showcase of 3 featured case studies and 2 additional implementations, plus upcoming backend development callout"
+      },
+      {
+        "path": "/skills",
+        "name": "Skills",
+        "purpose": "Active production technology matrix, 4 deep capability categories, engineering standards metrics"
+      },
+      {
+        "path": "/contact",
+        "name": "Contact",
+        "purpose": "Interactive contact form drafting mailto links, copyable direct channels, social profile links"
+      },
+      {
+        "path": "*",
+        "name": "NotFound",
+        "purpose": "Design-system aligned 404 error page with navigation back to home"
+      }
+    ],
+    "features": [
+      "Dynamic per-route PageMeta SEO injection",
+      "Optimized WebP image pipeline (>93% size reduction)",
+      "Dedicated 1200x630 Open Graph card (/og-image.png)",
+      "Dark theme design system with semantic HSL CSS tokens",
+      "Skip to main content accessibility link",
+      "Top-level React Error Boundary for failure recovery",
+      "Route-level lazy loading with suspense spinner",
+      "Responsive navigation bar with blur effect and mobile drawer",
+      "Prefers-reduced-motion media query support",
+      "Copy-to-clipboard for email and phone numbers",
+      "ScrollToTop behavior on route changes"
+    ]
+  },
+  "audit_scores": {
+    "visual_design": 8.5,
+    "ui_consistency": 8.5,
+    "ux": 8.0,
+    "responsive_design": 8.5,
+    "code_quality": 9.0,
+    "architecture": 8.5,
+    "performance": 9.0,
+    "seo": 8.5,
+    "accessibility": 8.5,
+    "security": 8.5,
+    "project_presentation": 8.0,
+    "professional_branding": 8.5,
+    "overall_score": 8.6
+  }
+}
