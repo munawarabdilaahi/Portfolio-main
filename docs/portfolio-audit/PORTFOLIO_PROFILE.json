@@ -220,7 +220,7 @@
     {
       "language": "Somali",
       "proficiency": "Native Proficiency",
-      "status": "Verified"
+      "status": "Verified (listed on the About page; originally inferred from location in Mogadishu and the Somali commit message)"
     }
   ],
   "projects": [
@@ -459,7 +459,7 @@
   ],
   "missing_information": [
     "Specific corporate employers or commercial agency client names (work history is presented via projects)",
-    "Project count in badges claims '6+ Shipped Apps' while 5 deployed apps and 1 in-development app are showcased",
+    "Project count previously claimed '6+ Shipped Apps' in badges while only 5 were showcased (hero stat corrected to '5+ Shipped Projects' on dev)",
     "Direct external verification links or credential IDs for certificates",
     "Downloadable PDF résumé or curriculum vitae"
   ],
