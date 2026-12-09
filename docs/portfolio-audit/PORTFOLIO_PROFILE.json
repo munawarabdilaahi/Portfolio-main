@@ -2,7 +2,7 @@
   "profile": {
     "full_name": "Munawar Abdullahi Hussein",
     "professional_title": "Full-Stack Developer",
-    "specialization": "React, TypeScript, PHP, Laravel & MySQL",
+    "specialization": "React & TypeScript Specialist | PHP, Laravel & MySQL",
     "location": {
       "city": "Mogadishu",
       "country": "Somalia",
@@ -34,7 +34,7 @@
     },
     "availability": "Available for Freelance & Full-Time Roles"
   },
-  "professional_summary": "Full-Stack Developer passionate about building modern, scalable, and user-focused web applications. Works across frontend and backend technologies, using React, TypeScript, PHP, Laravel, and MySQL to transform ideas into practical digital solutions.",
+  "professional_summary": "Full-Stack Developer specializing in React, TypeScript, and modern web technologies alongside PHP, Laravel, and MySQL. Focuses on building accessible, performant, scalable, and visually compelling web applications with clean architecture, strict type safety, and practical digital solutions.",
   "skills": {
     "backend": [
       {
@@ -84,25 +84,35 @@
       {
         "name": "React",
         "version": "18.3.1",
-        "patterns": "Custom hooks, component architecture, code splitting, concurrent features"
+        "proficiency": "Advanced",
+        "patterns": "Custom hooks, component architecture, code splitting, concurrent features",
+        "evidence": "Used across the entire application with code splitting, custom hooks, and concurrent features"
       },
       {
         "name": "TypeScript",
         "version": "5.8.3",
-        "patterns": "Strict typing, generics, interfaces, discriminated unions, zero compiler errors"
+        "proficiency": "Proficient",
+        "patterns": "Strict typing, generics, interfaces, discriminated unions, zero compiler errors",
+        "evidence": "Strict typing configuration with zero compiler errors across entire codebase"
       },
       {
         "name": "JavaScript (ES6+)",
-        "patterns": "Async/await, DOM APIs, event loop, closures, modern ES features"
+        "proficiency": "Advanced",
+        "patterns": "Async/await, DOM APIs, event loop, closures, modern ES features",
+        "evidence": "Asynchronous flows, closures, and custom DOM handling"
       },
       {
         "name": "Tailwind CSS",
         "version": "3.4.17",
-        "patterns": "Design tokens, responsive utility classes, custom animation config, dark theme"
+        "proficiency": "Advanced",
+        "patterns": "Design tokens, responsive utility classes, custom animation config, dark theme",
+        "evidence": "Comprehensive design token system and responsive layout styling"
       },
       {
         "name": "HTML5 & Semantic Markup",
-        "patterns": "Accessible landmarks, ARIA standards, keyboard navigation, skip link"
+        "proficiency": "Advanced",
+        "patterns": "Accessible landmarks, ARIA standards, keyboard navigation, skip link",
+        "evidence": "Accessible semantic structure, ARIA landmarks, and keyboard skip-link navigation"
       },
       {
         "name": "Redux Toolkit & Context API",
@@ -122,6 +132,24 @@
       "Java",
       "C++"
     ],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "PHP",
+      "SQL",
+      "HTML5",
+      "CSS3"
+    ],
+    "frameworks": [
+      "React",
+      "React Router DOM",
+      "Tailwind CSS",
+      "Laravel"
+    ],
+    "databases": [
+      "MySQL",
+      "Browser LocalStorage"
+    ],
     "tools": [
       "Git",
       "GitHub",
@@ -134,7 +162,20 @@
       "Cloudflare",
       "Terminal / Command Line",
       "Vite (SWC)",
-      "ESLint"
+      "ESLint",
+      "PostCSS",
+      "Autoprefixer",
+      "Figma"
+    ],
+    "other": [
+      "REST API Integration",
+      "Redux Toolkit",
+      "Chart.js",
+      "OpenWeather API",
+      "Spoonacular API",
+      "Lucide Icons",
+      "React Icons",
+      "WCAG Accessibility"
     ]
   },
   "education": [
@@ -145,6 +186,15 @@
       "dates": "2024–Present",
       "status": "In Progress",
       "focus": "Software engineering, algorithms, data structures, and web development"
+    }
+  ],
+  "experience": [
+    {
+      "job_title": "Full-Stack & Frontend Developer",
+      "organization": "Independent / Production Work",
+      "dates": "1+ Years (2024–Present)",
+      "responsibilities": "Building responsive SaaS dashboards, tourism booking platforms, data-driven web applications, and Laravel/MySQL backend systems",
+      "achievements": "Shipped 5+ accessible production web applications using React and TypeScript"
     }
   ],
   "certifications": [
@@ -165,7 +215,7 @@
     {
       "language": "English",
       "proficiency": "Professional Working Proficiency (Technical & Written)",
-      "status": "Verified"
+      "status": "Verified (portfolio authored in English)"
     },
     {
       "language": "Somali",
@@ -305,7 +355,7 @@
       {
         "path": "/projects",
         "name": "Projects",
-        "purpose": "Showcase of 3 featured case studies and 2 additional implementations, plus upcoming backend development callout"
+        "purpose": "Showcase of 3 featured case studies and 2 additional implementations with live links and code links, plus upcoming backend development callout"
       },
       {
         "path": "/skills",
@@ -335,8 +385,84 @@
       "Prefers-reduced-motion media query support",
       "Copy-to-clipboard for email and phone numbers",
       "ScrollToTop behavior on route changes"
+    ],
+    "social_links": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/munawarabdilaahi"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/munawar-c-laahi-335453333/"
+      },
+      {
+        "name": "Twitter / X",
+        "url": "https://twitter.com/munawarc78672"
+      },
+      {
+        "name": "Discord",
+        "url": "https://discord.com/users/munawar"
+      }
     ]
   },
+  "technology_stack": [
+    {
+      "name": "React",
+      "version": "18.3.1",
+      "category": "Frontend UI Library"
+    },
+    {
+      "name": "TypeScript",
+      "version": "5.8.3",
+      "category": "Language / Type System"
+    },
+    {
+      "name": "Vite",
+      "version": "5.4.19",
+      "category": "Build Tool & Bundler"
+    },
+    {
+      "name": "Tailwind CSS",
+      "version": "3.4.17",
+      "category": "CSS Utility Framework"
+    },
+    {
+      "name": "React Router DOM",
+      "version": "6.30.1",
+      "category": "Client-Side Routing"
+    },
+    {
+      "name": "Lucide React",
+      "version": "0.462.0",
+      "category": "Icon System"
+    },
+    {
+      "name": "React Icons",
+      "version": "5.5.0",
+      "category": "Icon System"
+    }
+  ],
+  "verified_facts": [
+    "Full name is Munawar Abdullahi Hussein",
+    "Professional title is Full-Stack Developer (expanded from initial Frontend Developer baseline)",
+    "Developer is currently pursuing a Bachelor of Science in Computer Science at the University of Somalia (2024–Present)",
+    "Holds a Frontend Development Certification from Rise Academy (September 2025)",
+    "Holds a Google UX Design Certificate (2025)",
+    "Located in Mogadishu, Somalia (UTC+3, open to global remote and relocation)",
+    "Direct contact channels are munawarclaahi@gmail.com and +252 613697169",
+    "Showcases 5 deployed projects on Vercel with matching GitHub repositories, plus a Laravel & MySQL backend application in active development",
+    "Codebase compiles cleanly with zero TypeScript errors under strict type checking"
+  ],
+  "inferred_facts": [
+    "Developer speaks Somali in addition to English based on Mogadishu location and Somali commit message 'isbadal cusub'",
+    "Repository was originally bootstrapped using Lovable scaffolding based on root README.md"
+  ],
+  "missing_information": [
+    "Specific corporate employers or commercial agency client names (work history is presented via projects)",
+    "Project count in badges claims '6+ Shipped Apps' while 5 deployed apps and 1 in-development app are showcased",
+    "Direct external verification links or credential IDs for certificates",
+    "Downloadable PDF résumé or curriculum vitae"
+  ],
   "audit_scores": {
     "visual_design": 8.5,
     "ui_consistency": 8.5,
@@ -351,5 +477,92 @@
     "project_presentation": 8.0,
     "professional_branding": 8.5,
     "overall_score": 8.6
-  }
+  },
+  "baseline_audit_scores": {
+    "visual_design": 8.5,
+    "ui_consistency": 8.5,
+    "ux": 7.5,
+    "responsive_design": 8.5,
+    "code_quality": 8.0,
+    "architecture": 7.5,
+    "performance": 6.5,
+    "seo": 7.0,
+    "accessibility": 8.5,
+    "security": 8.5,
+    "project_presentation": 7.5,
+    "professional_branding": 7.5,
+    "overall_score": 7.8
+  },
+  "improvement_roadmap": [
+    {
+      "priority": "P0",
+      "title": "Fix Missing Social Share Image (og-image.png)",
+      "impact": "Resolves 404 image errors when sharing portfolio on social media",
+      "complexity": "Low",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P0",
+      "title": "Optimize and Compress PNG Image Assets",
+      "impact": "Reduces network image transfer payload by ~6MB (80%+ reduction)",
+      "complexity": "Low",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P0",
+      "title": "Fix Twitter URL Syntax",
+      "impact": "Removes invalid '@' character in URL path in Contact page",
+      "complexity": "Low",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P1",
+      "title": "Replace Generic Lovable README with Portfolio Documentation",
+      "impact": "Significantly improves repository presentation for recruiters and engineers",
+      "complexity": "Medium",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P1",
+      "title": "Centralize Project and Skill Data into Single Source of Truth",
+      "impact": "Eliminates duplicate code and simplifies maintenance",
+      "complexity": "Medium",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P1",
+      "title": "Add Dynamic Page Titles & Meta Descriptions",
+      "impact": "Improves browser tab usability and per-page search engine indexing",
+      "complexity": "Low",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P2",
+      "title": "Clean Dead Dependencies and Unused Scaffolding Components",
+      "impact": "Reduces node_modules footprint and eliminates ESLint warning",
+      "complexity": "Low",
+      "status": "Completed on dev"
+    },
+    {
+      "priority": "P2",
+      "title": "Upgrade Contact Form to Headless API Endpoint",
+      "impact": "Removes reliance on client-side mail client configuration",
+      "complexity": "Medium",
+      "status": "Pending"
+    },
+    {
+      "priority": "P2",
+      "title": "Add Downloadable Résumé PDF",
+      "impact": "Provides high-intent recruiter shortcut",
+      "complexity": "Low",
+      "status": "Pending"
+    },
+    {
+      "priority": "P3",
+      "title": "Self-Host Inter Font and Add JSON-LD Schema",
+      "impact": "Optimizes Core Web Vitals and enhances Google search rich results",
+      "complexity": "Medium",
+      "status": "Pending"
+    }
+  ]
 }
