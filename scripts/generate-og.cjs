@@ -86,7 +86,7 @@ async function createOgImage() {
     </g>
 
     <!-- Footer URL -->
-    <text x="80" y="530" font-family="sans-serif" font-size="18" font-weight="600" fill="#64748b">munawar.dev</text>
+    <text x="80" y="530" font-family="sans-serif" font-size="18" font-weight="600" fill="#64748b">injo.so</text>
   </svg>
   `;
 
