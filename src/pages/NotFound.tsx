@@ -1,6 +1,7 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Home } from "lucide-react";
+import PageMeta from "../components/PageMeta";
 
 const NotFound = () => {
   const location = useLocation();
@@ -11,6 +12,10 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
+      <PageMeta
+        title="404 — Page Not Found | Munawar Abdullahi Hussein"
+        description="The page you are looking for does not exist on Munawar Abdullahi Hussein's portfolio."
+      />
       <div className="text-center space-y-6 px-4">
         <h1 className="text-6xl lg:text-8xl font-extrabold text-primary">
           404

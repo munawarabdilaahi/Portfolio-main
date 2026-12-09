@@ -1,107 +1,23 @@
-import { ExternalLink, Github, Eye, Sparkles, Layers } from 'lucide-react';
+import { ExternalLink, Github, Eye, Sparkles, Layers, Server } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
-import traival from '../assets/traival.png';
-import Bizpro from '../assets/Bizpro.png';
-import Dhismahomes from '../assets/Dhismahomes.png';
-import flowPilot from '../assets/Screenshot 2025-09-22 203541.png';
-import ecommerce from '../assets/Screenshot 2025-09-23 210720.png';
-
-interface Project {
-  id: number;
-  title: string;
-  category: string;
-  role: string;
-  description: string;
-  outcome?: string;
-  image: string;
-  technologies: string[];
-  githubUrl: string;
-  liveUrl: string;
-  featured: boolean;
-}
+import PageMeta from '../components/PageMeta';
+import { featuredProjects, otherProjects } from '../data/projects';
 
 const Projects = () => {
-  const projects: Project[] = [
-    {
-      id: 1,
-      title: "Som Travel",
-      category: "Tourism & Booking Platform",
-      role: "Lead Frontend Developer",
-      description: "A travel discovery and booking platform showcasing destination packages across Somalia with intuitive search, category filters, and an accessible mobile-first interface.",
-      outcome: "Delivered interactive multi-destination search and state management using React Context API.",
-      image: traival,
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Context API", "Local Storage"],
-      githubUrl: "https://github.com/munawarabdilaahi/Somalia-Travel",
-      liveUrl: "https://somalia-travel-ejtd.vercel.app/",
-      featured: true
-    },
-    {
-      id: 2,
-      title: "BizPro",
-      category: "Business Solutions SaaS",
-      role: "Frontend Developer & UI Designer",
-      description: "An all-in-one business growth platform for consulting, creative services, and marketing strategy with drag-and-drop workspace capabilities and persistent client-side storage.",
-      outcome: "Designed interactive drag-and-drop board with persistent localStorage state.",
-      image: Bizpro,
-      technologies: ["React", "TypeScript", "Drag & Drop API", "Local Storage", "Chakra UI"],
-      githubUrl: "https://github.com/munawarabdilaahi/practice",
-      liveUrl: "https://practice-nine-gilt.vercel.app/",
-      featured: true
-    },
-    {
-      id: 3,
-      title: "Dhismo Homes",
-      category: "PropTech & Data Visuals",
-      role: "Frontend Developer",
-      description: "A modern real estate application featuring live weather conditions via OpenWeather API, geolocation-assisted listings, and visual price analytics with Chart.js.",
-      outcome: "Integrated live weather and geolocation APIs with responsive Chart.js data visualizations.",
-      image: Dhismahomes,
-      technologies: ["React", "OpenWeather API", "Chart.js", "Geolocation", "Tailwind CSS"],
-      githubUrl: "https://github.com/munawarabdilaahi/dhisma-homes",
-      liveUrl: "https://dhisma-homes.vercel.app",
-      featured: true
-    },
-    {
-      id: 4,
-      title: "FlowPilot",
-      category: "Automation & Workflows",
-      role: "Frontend Developer",
-      description: "A no-code workflow automation interface allowing users to visually structure task routing, send notifications, and monitor operational pipelines.",
-      outcome: "Built accessible interactive UI for rapid workflow stage construction.",
-      image: flowPilot,
-      technologies: ["JavaScript", "HTML5", "CSS3", "DOM Manipulation"],
-      githubUrl: "https://github.com/munawarabdilaahi/FlowPilot-project",
-      liveUrl: "https://flow-pilot-project-ydqf.vercel.app",
-      featured: false
-    },
-    {
-      id: 5,
-      title: "E-Commerce Store",
-      category: "Retail & Culinary Products",
-      role: "Frontend Developer",
-      description: "A modern online shopping experience featuring dynamic recipe & ingredient catalog search powered by Spoonacular API, Redux cart management, and custom styled components.",
-      outcome: "Implemented full Redux state cycle for cart management and external API catalog search.",
-      image: ecommerce,
-      technologies: ["React", "Redux Toolkit", "Spoonacular API", "Styled Components"],
-      githubUrl: "https://github.com/munawarabdilaahi/e-commerce",
-      liveUrl: "https://e-commerce-pi-wheat-55.vercel.app/",
-      featured: false
-    }
-  ];
-
-  const featuredProjects = projects.filter(project => project.featured);
-  const otherProjects = projects.filter(project => !project.featured);
-
   return (
     <PageTransition>
+      <PageMeta
+        title="Projects | Munawar Abdullahi Hussein — Full-Stack Developer"
+        description="Showcase of web applications, integrations, and ongoing full-stack software development by Munawar Abdullahi Hussein."
+      />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16 animate-fade-in">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold uppercase tracking-wider text-primary mb-4">
               <Sparkles size={14} aria-hidden="true" />
-              <span>Selected Work & Case Studies</span>
+              <span>Selected Work &amp; Case Studies</span>
             </div>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
               <span className="text-primary">
@@ -111,6 +27,26 @@ const Projects = () => {
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Real-world web applications built with a focus on clean architecture, accessible interfaces, and measurable outcomes.
             </p>
+          </div>
+
+          {/* Backend In-Progress Notice */}
+          <div className="mb-12 p-6 rounded-2xl bg-card border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-slide-up">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-xl bg-primary/10 text-primary">
+                <Server size={24} />
+              </div>
+              <div>
+                <div className="inline-flex items-center gap-2">
+                  <h3 className="font-bold text-foreground text-base">Backend Architecture in Progress</h3>
+                  <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    Approaching Production
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Currently engineering a substantial Laravel &amp; MySQL backend application featuring clean MVC architecture, RESTful API resources, and secure authentication.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Featured Projects */}
@@ -282,7 +218,7 @@ const Projects = () => {
           <section className="text-center mt-20 space-y-6 animate-fade-in">
             <h2 className="text-3xl font-bold">Have a project in mind?</h2>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Whether you need a dedicated frontend developer or a complete web application built from scratch, let's talk.
+              Whether you need a dedicated full-stack developer or an end-to-end web application built with modern architecture, let's talk.
             </p>
             <Link to="/contact" className="btn-hero inline-flex items-center gap-2">
               Start a Conversation

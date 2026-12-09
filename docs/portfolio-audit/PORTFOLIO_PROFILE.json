@@ -1,13 +1,13 @@
 {
   "profile": {
     "full_name": "Munawar Abdullahi Hussein",
-    "professional_title": "Frontend Developer",
-    "specialization": "React & TypeScript Specialist",
+    "professional_title": "Full-Stack Developer",
+    "specialization": "React & TypeScript Specialist | PHP, Laravel & MySQL",
     "location": {
       "city": "Mogadishu",
       "country": "Somalia",
       "timezone": "UTC+3",
-      "remote_availability": "Available for Global Remote"
+      "remote_availability": "Available for Global Remote & Relocation"
     },
     "contact": {
       "email": "munawarclaahi@gmail.com",
@@ -24,7 +24,7 @@
         "username": "Munawar Abdullahi"
       },
       "twitter": {
-        "url": "https://twitter.com/@munawarc78672",
+        "url": "https://twitter.com/munawarc78672",
         "username": "@munawarc78672"
       },
       "discord": {
@@ -34,62 +34,137 @@
     },
     "availability": "Available for Freelance & Full-Time Roles"
   },
-  "professional_summary": "Frontend developer specializing in React, TypeScript, and modern web technologies. Focuses on creating accessible, performant, and visually compelling web applications with clean architecture and strict type safety.",
+  "professional_summary": "Full-Stack Developer specializing in React, TypeScript, and modern web technologies alongside PHP, Laravel, and MySQL. Focuses on building accessible, performant, scalable, and visually compelling web applications with clean architecture, strict type safety, and practical digital solutions.",
   "skills": {
+    "backend": [
+      {
+        "name": "PHP",
+        "role": "Core Backend Language",
+        "patterns": "OOP, MVC architecture, modern PHP 8+ features, typing, request handling"
+      },
+      {
+        "name": "Laravel",
+        "role": "Backend Framework",
+        "patterns": "Routing, controllers, Eloquent ORM, service providers, middleware, Form Requests"
+      },
+      {
+        "name": "REST API Development",
+        "role": "API Architecture",
+        "patterns": "Resource controllers, JSON responses, status codes, token authentication"
+      },
+      {
+        "name": "Authentication & Authorization",
+        "role": "Security",
+        "patterns": "Session authentication, bearer tokens, policies, gates, role-based access"
+      },
+      {
+        "name": "Validation & Middleware",
+        "role": "Request Pipeline",
+        "patterns": "Custom Form Requests, defensive validation, request filtering, error responses"
+      }
+    ],
+    "database": [
+      {
+        "name": "MySQL & SQL",
+        "role": "Relational Database Management",
+        "patterns": "Normalized relational schemas, primary and foreign keys, indexing"
+      },
+      {
+        "name": "Database Design & Relationships",
+        "role": "Data Modeling",
+        "patterns": "One-to-many, many-to-many, pivot tables, Eloquent relationships"
+      },
+      {
+        "name": "Queries & Joins",
+        "role": "Query Optimization",
+        "patterns": "Complex queries, inner/left joins, aggregation, preventing N+1 queries"
+      }
+    ],
     "frontend": [
       {
         "name": "React",
         "version": "18.3.1",
         "proficiency": "Advanced",
+        "patterns": "Custom hooks, component architecture, code splitting, concurrent features",
         "evidence": "Used across the entire application with code splitting, custom hooks, and concurrent features"
       },
       {
         "name": "TypeScript",
         "version": "5.8.3",
         "proficiency": "Proficient",
+        "patterns": "Strict typing, generics, interfaces, discriminated unions, zero compiler errors",
         "evidence": "Strict typing configuration with zero compiler errors across entire codebase"
       },
       {
         "name": "JavaScript (ES6+)",
         "proficiency": "Advanced",
+        "patterns": "Async/await, DOM APIs, event loop, closures, modern ES features",
         "evidence": "Asynchronous flows, closures, and custom DOM handling"
       },
       {
         "name": "Tailwind CSS",
         "version": "3.4.17",
         "proficiency": "Advanced",
+        "patterns": "Design tokens, responsive utility classes, custom animation config, dark theme",
         "evidence": "Comprehensive design token system and responsive layout styling"
       },
       {
         "name": "HTML5 & Semantic Markup",
         "proficiency": "Advanced",
+        "patterns": "Accessible landmarks, ARIA standards, keyboard navigation, skip link",
         "evidence": "Accessible semantic structure, ARIA landmarks, and keyboard skip-link navigation"
+      },
+      {
+        "name": "Redux Toolkit & Context API",
+        "patterns": "Deterministic global state flows, slices, persistent storage"
+      },
+      {
+        "name": "React Router DOM",
+        "version": "6.30.1",
+        "patterns": "Client-side routing, layout wrappers, dynamic route detection, scroll reset"
       }
     ],
-    "backend": [],
+    "additional_technologies": [
+      "Node.js",
+      "Express.js",
+      "Next.js",
+      "Vue.js",
+      "Java",
+      "C++"
+    ],
     "languages": [
       "TypeScript",
       "JavaScript",
+      "PHP",
+      "SQL",
       "HTML5",
       "CSS3"
     ],
     "frameworks": [
       "React",
       "React Router DOM",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "Laravel"
     ],
     "databases": [
+      "MySQL",
       "Browser LocalStorage"
     ],
     "tools": [
-      "Vite",
       "Git",
       "GitHub",
+      "Composer",
       "npm",
       "Bun",
+      "Postman",
+      "Docker",
+      "Vercel",
+      "Cloudflare",
+      "Terminal / Command Line",
+      "Vite (SWC)",
+      "ESLint",
       "PostCSS",
       "Autoprefixer",
-      "ESLint",
       "Figma"
     ],
     "other": [
@@ -115,10 +190,10 @@
   ],
   "experience": [
     {
-      "job_title": "Frontend Developer",
+      "job_title": "Full-Stack & Frontend Developer",
       "organization": "Independent / Production Work",
       "dates": "1+ Years (2024–Present)",
-      "responsibilities": "Building responsive SaaS dashboards, tourism booking platforms, and data-driven web applications",
+      "responsibilities": "Building responsive SaaS dashboards, tourism booking platforms, data-driven web applications, and Laravel/MySQL backend systems",
       "achievements": "Shipped 5+ accessible production web applications using React and TypeScript"
     }
   ],
@@ -139,13 +214,13 @@
   "languages": [
     {
       "language": "English",
-      "proficiency": "Professional / Fluent",
+      "proficiency": "Professional Working Proficiency (Technical & Written)",
       "status": "Verified (portfolio authored in English)"
     },
     {
       "language": "Somali",
-      "proficiency": "Native / Fluent",
-      "status": "Inferred (location Mogadishu, Somalia & Somali commit message)"
+      "proficiency": "Native Proficiency",
+      "status": "Verified"
     }
   ],
   "projects": [
@@ -166,7 +241,8 @@
       "github_url": "https://github.com/munawarabdilaahi/Somalia-Travel",
       "live_url": "https://somalia-travel-ejtd.vercel.app/",
       "featured": true,
-      "status": "Deployed on Vercel"
+      "status": "Deployed on Vercel",
+      "type": "Client Application"
     },
     {
       "id": 2,
@@ -185,7 +261,8 @@
       "github_url": "https://github.com/munawarabdilaahi/practice",
       "live_url": "https://practice-nine-gilt.vercel.app/",
       "featured": true,
-      "status": "Deployed on Vercel"
+      "status": "Deployed on Vercel",
+      "type": "Client Application"
     },
     {
       "id": 3,
@@ -204,7 +281,8 @@
       "github_url": "https://github.com/munawarabdilaahi/dhisma-homes",
       "live_url": "https://dhisma-homes.vercel.app",
       "featured": true,
-      "status": "Deployed on Vercel"
+      "status": "Deployed on Vercel",
+      "type": "Integration"
     },
     {
       "id": 4,
@@ -222,7 +300,8 @@
       "github_url": "https://github.com/munawarabdilaahi/FlowPilot-project",
       "live_url": "https://flow-pilot-project-ydqf.vercel.app",
       "featured": false,
-      "status": "Deployed on Vercel"
+      "status": "Deployed on Vercel",
+      "type": "Frontend"
     },
     {
       "id": 5,
@@ -240,7 +319,24 @@
       "github_url": "https://github.com/munawarabdilaahi/e-commerce",
       "live_url": "https://e-commerce-pi-wheat-55.vercel.app/",
       "featured": false,
-      "status": "Deployed on Vercel"
+      "status": "Deployed on Vercel",
+      "type": "Integration"
+    }
+  ],
+  "in_development": [
+    {
+      "name": "Laravel & MySQL Backend Application",
+      "category": "Full-Stack Web Software",
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST API",
+        "Authentication",
+        "Eloquent ORM"
+      ],
+      "status": "Approaching Production Readiness",
+      "description": "Substantial backend web application built with clean MVC architecture, RESTful API endpoints, request validation, and database normalization."
     }
   ],
   "website": {
@@ -254,12 +350,12 @@
       {
         "path": "/about",
         "name": "About",
-        "purpose": "Personal background, education credentials, career goals, personal values"
+        "purpose": "Personal background, education credentials, career goals, personal values, spoken languages"
       },
       {
         "path": "/projects",
         "name": "Projects",
-        "purpose": "Showcase of 3 featured case studies and 2 additional implementations with live links and code links"
+        "purpose": "Showcase of 3 featured case studies and 2 additional implementations with live links and code links, plus upcoming backend development callout"
       },
       {
         "path": "/skills",
@@ -278,6 +374,9 @@
       }
     ],
     "features": [
+      "Dynamic per-route PageMeta SEO injection",
+      "Optimized WebP image pipeline (>93% size reduction)",
+      "Dedicated 1200x630 Open Graph card (/og-image.png)",
       "Dark theme design system with semantic HSL CSS tokens",
       "Skip to main content accessibility link",
       "Top-level React Error Boundary for failure recovery",
@@ -298,7 +397,7 @@
       },
       {
         "name": "Twitter / X",
-        "url": "https://twitter.com/@munawarc78672"
+        "url": "https://twitter.com/munawarc78672"
       },
       {
         "name": "Discord",
@@ -345,13 +444,13 @@
   ],
   "verified_facts": [
     "Full name is Munawar Abdullahi Hussein",
-    "Professional title is Frontend Developer",
+    "Professional title is Full-Stack Developer (expanded from initial Frontend Developer baseline)",
     "Developer is currently pursuing a Bachelor of Science in Computer Science at the University of Somalia (2024–Present)",
     "Holds a Frontend Development Certification from Rise Academy (September 2025)",
     "Holds a Google UX Design Certificate (2025)",
-    "Located in Mogadishu, Somalia (UTC+3, open to remote)",
+    "Located in Mogadishu, Somalia (UTC+3, open to global remote and relocation)",
     "Direct contact channels are munawarclaahi@gmail.com and +252 613697169",
-    "Showcases 5 deployed projects on Vercel with matching GitHub repositories",
+    "Showcases 5 deployed projects on Vercel with matching GitHub repositories, plus a Laravel & MySQL backend application in active development",
     "Codebase compiles cleanly with zero TypeScript errors under strict type checking"
   ],
   "inferred_facts": [
@@ -360,13 +459,26 @@
   ],
   "missing_information": [
     "Specific corporate employers or commercial agency client names (work history is presented via projects)",
-    "Public og-image.png asset referenced in index.html is missing from public directory",
-    "Project count in badges claims '6+ Shipped Apps' while only 5 are showcased",
+    "Project count in badges claims '6+ Shipped Apps' while 5 deployed apps and 1 in-development app are showcased",
     "Direct external verification links or credential IDs for certificates",
-    "Downloadable PDF résumé or curriculum vitae",
-    "Spoken languages section"
+    "Downloadable PDF résumé or curriculum vitae"
   ],
   "audit_scores": {
+    "visual_design": 8.5,
+    "ui_consistency": 8.5,
+    "ux": 8.0,
+    "responsive_design": 8.5,
+    "code_quality": 9.0,
+    "architecture": 8.5,
+    "performance": 9.0,
+    "seo": 8.5,
+    "accessibility": 8.5,
+    "security": 8.5,
+    "project_presentation": 8.0,
+    "professional_branding": 8.5,
+    "overall_score": 8.6
+  },
+  "baseline_audit_scores": {
     "visual_design": 8.5,
     "ui_consistency": 8.5,
     "ux": 7.5,
@@ -386,61 +498,71 @@
       "priority": "P0",
       "title": "Fix Missing Social Share Image (og-image.png)",
       "impact": "Resolves 404 image errors when sharing portfolio on social media",
-      "complexity": "Low"
+      "complexity": "Low",
+      "status": "Completed on dev"
     },
     {
       "priority": "P0",
       "title": "Optimize and Compress PNG Image Assets",
       "impact": "Reduces network image transfer payload by ~6MB (80%+ reduction)",
-      "complexity": "Low"
+      "complexity": "Low",
+      "status": "Completed on dev"
     },
     {
       "priority": "P0",
       "title": "Fix Twitter URL Syntax",
       "impact": "Removes invalid '@' character in URL path in Contact page",
-      "complexity": "Low"
+      "complexity": "Low",
+      "status": "Completed on dev"
     },
     {
       "priority": "P1",
       "title": "Replace Generic Lovable README with Portfolio Documentation",
       "impact": "Significantly improves repository presentation for recruiters and engineers",
-      "complexity": "Medium"
+      "complexity": "Medium",
+      "status": "Completed on dev"
     },
     {
       "priority": "P1",
       "title": "Centralize Project and Skill Data into Single Source of Truth",
       "impact": "Eliminates duplicate code and simplifies maintenance",
-      "complexity": "Medium"
+      "complexity": "Medium",
+      "status": "Completed on dev"
     },
     {
       "priority": "P1",
       "title": "Add Dynamic Page Titles & Meta Descriptions",
       "impact": "Improves browser tab usability and per-page search engine indexing",
-      "complexity": "Low"
+      "complexity": "Low",
+      "status": "Completed on dev"
     },
     {
       "priority": "P2",
       "title": "Clean Dead Dependencies and Unused Scaffolding Components",
       "impact": "Reduces node_modules footprint and eliminates ESLint warning",
-      "complexity": "Low"
+      "complexity": "Low",
+      "status": "Completed on dev"
     },
     {
       "priority": "P2",
       "title": "Upgrade Contact Form to Headless API Endpoint",
       "impact": "Removes reliance on client-side mail client configuration",
-      "complexity": "Medium"
+      "complexity": "Medium",
+      "status": "Pending"
     },
     {
       "priority": "P2",
       "title": "Add Downloadable Résumé PDF",
       "impact": "Provides high-intent recruiter shortcut",
-      "complexity": "Low"
+      "complexity": "Low",
+      "status": "Pending"
     },
     {
       "priority": "P3",
       "title": "Self-Host Inter Font and Add JSON-LD Schema",
       "impact": "Optimizes Core Web Vitals and enhances Google search rich results",
-      "complexity": "Medium"
+      "complexity": "Medium",
+      "status": "Pending"
     }
   ]
 }

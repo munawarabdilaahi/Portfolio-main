@@ -1,10 +1,15 @@
-import { GraduationCap, Target, Heart, Code2 } from 'lucide-react';
+import { GraduationCap, Target, Heart, Code2, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
+import PageMeta from '../components/PageMeta';
 
 const About = () => {
   return (
     <PageTransition>
+      <PageMeta
+        title="About Me | Munawar Abdullahi Hussein — Full-Stack Developer"
+        description="Full-Stack Developer with Computer Science background, specializing in modern web applications with React, TypeScript, PHP, Laravel, and MySQL."
+      />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
@@ -15,7 +20,7 @@ const About = () => {
               </span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Passionate developer dedicated to creating exceptional digital experiences
+              Full-Stack Developer dedicated to building scalable, accessible, and user-centered web applications
             </p>
           </div>
 
@@ -29,19 +34,21 @@ const About = () => {
               </div>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Hello! I'm Munawar Abdullahi Hussein, a frontend developer with a passion for building
-                  beautiful, functional, and accessible web applications. My journey in technology started
-                  with curiosity about how websites work, which grew into a deep interest in the intersection
-                  of design and development.
+                  Hello! I'm Munawar Abdullahi Hussein, a Full-Stack Developer with a passion for building
+                  modern, scalable, and accessible web applications across both frontend and backend architectures.
+                  My journey in technology started with curiosity about how web software operates under the hood,
+                  which evolved into deep engineering across React, TypeScript, PHP, Laravel, and relational databases like MySQL.
                 </p>
                 <p>
-                  With over a year of hands-on experience, I've worked on projects ranging from business
-                  platforms to travel applications. I focus on writing clean, maintainable code and creating
-                  interfaces that are both visually appealing and user-friendly.
+                  With over a year of hands-on software development experience, I work across the full development
+                  lifecycle — from responsive UI architecture and accessible user flows to RESTful API endpoints,
+                  server-side business logic, and relational data modeling. I am currently engineering a substantial
+                  Laravel application approaching production readiness, focusing on clean MVC design, robust authentication,
+                  and optimized database queries.
                 </p>
                 <p>
-                  When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects,
-                  or sharing my knowledge through technical writing and mentoring fellow developers.
+                  When I'm not coding, you'll find me exploring new development tooling, studying software design patterns,
+                  or collaborating with fellow developers on practical technical solutions.
                 </p>
               </div>
             </section>
@@ -91,27 +98,27 @@ const About = () => {
                 <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Master advanced React patterns and state management
+                    Deepen mastery of Laravel ecosystem, architecture patterns, and ORM optimizations
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Contribute to major open-source projects
+                    Master advanced React patterns, TypeScript generics, and state machines
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Build accessible, inclusive web applications
+                    Engineer scalable, secure RESTful APIs with strict authorization and testing
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Become a senior frontend developer and technical lead
+                    Build accessible, WCAG-compliant web applications with optimal Core Web Vitals
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Create my own design system and component library
+                    Grow into a senior full-stack engineer and technical architect
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Share knowledge through technical blogging and tutorials
+                    Contribute meaningfully to open-source software and developer documentation
                   </li>
                 </ul>
               </section>
@@ -124,31 +131,49 @@ const About = () => {
                 <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Creating seamless user experiences
+                    Building end-to-end features connecting clean UIs to reliable backends
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Solving complex problems with elegant solutions
+                    Designing normalized database schemas and efficient SQL queries
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Learning new frontend technologies and frameworks
+                    Crafting intuitive, accessible user interfaces with smooth interactions
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Writing clean, maintainable code
+                    Writing clean, maintainable, and type-safe codebases
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Collaborating with creative, passionate teams
+                    Solving intricate engineering challenges with pragmatic solutions
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                    Turning design mockups into pixel-perfect interfaces
+                    Collaborating with creative, mission-driven product teams
                   </li>
                 </ul>
               </section>
             </div>
+
+            {/* Languages */}
+            <section className="card-surface p-8 rounded-2xl animate-slide-up">
+              <div className="flex items-center gap-3 mb-6">
+                <Globe className="text-primary" size={32} />
+                <h2 className="text-2xl font-bold">Languages</h2>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-muted/40 border border-border">
+                  <div className="font-semibold text-foreground">English</div>
+                  <div className="text-xs text-muted-foreground mt-1">Professional Working Proficiency (Technical &amp; Written)</div>
+                </div>
+                <div className="p-4 rounded-xl bg-muted/40 border border-border">
+                  <div className="font-semibold text-foreground">Somali</div>
+                  <div className="text-xs text-muted-foreground mt-1">Native Proficiency</div>
+                </div>
+              </div>
+            </section>
 
             {/* Call to Action */}
             <section className="text-center space-y-6 animate-fade-in">

@@ -1,60 +1,18 @@
-import { ArrowRight, Github, Linkedin, Mail, ExternalLink, Sparkles, Compass, Code2, Rocket, ShieldCheck, Layers } from 'lucide-react';
-import { SiReact, SiTypescript, SiJavascript, SiTailwindcss, SiHtml5 } from "react-icons/si";
+import { ArrowRight, Github, Linkedin, Mail, ExternalLink, Sparkles, Compass, Code2, Rocket, ShieldCheck, Layers, Server, Database } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import TypingEffect from '../components/TypingEffect';
 import PageTransition from '../components/PageTransition';
-import munawar from '../assets/munawar.png';
-import Bizpro from "../assets/Bizpro.png";
-import Dhismahomes from '../assets/Dhismahomes.png';
-import traival from '../assets/traival.png';
+import PageMeta from '../components/PageMeta';
+import munawar from '../assets/munawar.webp';
+import { featuredProjects } from '../data/projects';
+import { primaryTechnologies } from '../data/skills';
 
 const Home = () => {
   const roles = [
-    'Frontend Developer',
+    'Full-Stack Developer',
     'React & TypeScript Specialist',
-    'Accessible UI Builder',
-    'Problem Solver'
-  ];
-
-  const featuredProjects = [
-    {
-      title: "Som Travel",
-      category: "Tourism & Booking Platform",
-      role: "Lead Frontend Developer",
-      description: "Explore destinations and book travel packages across Somalia. Features instant multi-category search, responsive booking flows, and robust client-side state management.",
-      image: traival,
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Context API"],
-      liveUrl: "https://somalia-travel-ejtd.vercel.app/",
-      githubUrl: "https://github.com/munawarabdilaahi/Somalia-Travel"
-    },
-    {
-      title: "BizPro",
-      category: "Business Management Platform",
-      role: "Frontend Developer & UI Designer",
-      description: "An all-in-one business growth workspace offering consulting, design, and marketing workflows with interactive drag-and-drop boards and persistent local storage.",
-      image: Bizpro,
-      technologies: ["React", "TypeScript", "Drag & Drop", "Chakra UI"],
-      liveUrl: "https://practice-nine-gilt.vercel.app/",
-      githubUrl: "https://github.com/munawarabdilaahi/practice"
-    },
-    {
-      title: "Dhismo Homes",
-      category: "PropTech & Data Visualization",
-      role: "Frontend Developer",
-      description: "A city real estate discovery hub featuring live OpenWeather integration, geolocation-assisted property listings, and interactive market analytics charts.",
-      image: Dhismahomes,
-      technologies: ["React", "OpenWeather API", "Chart.js", "Geolocation"],
-      liveUrl: "https://dhisma-homes.vercel.app",
-      githubUrl: "https://github.com/munawarabdilaahi/dhisma-homes"
-    }
-  ];
-
-  const coreSkills = [
-    { name: "React", icon: <SiReact size={32} className="text-[#61DAFB]" />, proficiency: "Advanced", focus: "Component Architecture & Hooks" },
-    { name: "TypeScript", icon: <SiTypescript size={32} className="text-[#3178C6]" />, proficiency: "Proficient", focus: "Strict Typing & Generics" },
-    { name: "JavaScript", icon: <SiJavascript size={32} className="text-[#F7DF1E]" />, proficiency: "Advanced", focus: "ES6+, Async Flows & DOM" },
-    { name: "Tailwind CSS", icon: <SiTailwindcss size={32} className="text-[#06B6D4]" />, proficiency: "Advanced", focus: "Design Systems & Dark Mode" },
-    { name: "HTML5 / Semantics", icon: <SiHtml5 size={32} className="text-[#E34F26]" />, proficiency: "Advanced", focus: "WCAG Accessibility & SEO" }
+    'PHP & Laravel Developer',
+    'Modern Web Engineer'
   ];
 
   const processSteps = [
@@ -86,6 +44,10 @@ const Home = () => {
 
   return (
     <PageTransition>
+      <PageMeta
+        title="Munawar Abdullahi Hussein — Full-Stack Developer"
+        description="Full-Stack Developer passionate about building modern, scalable, and user-focused web applications. Working across React, TypeScript, PHP, Laravel, and MySQL."
+      />
       <div className="min-h-screen pt-16">
         {/* Hero Section */}
         <section className="relative overflow-hidden py-12 lg:py-20">
@@ -119,7 +81,7 @@ const Home = () => {
                 </div>
 
                 <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-                  I build fast, accessible React and TypeScript interfaces that help growing teams turn complex ideas into clean, reliable digital products.
+                  I'm a Full-Stack Developer passionate about building modern, scalable, and user-focused web applications. I work across frontend and backend technologies, using React, TypeScript, PHP, Laravel, and MySQL to transform ideas into practical digital solutions.
                 </p>
 
                 {/* Primary CTAs */}
@@ -141,8 +103,8 @@ const Home = () => {
                 {/* Proof Badges Strip */}
                 <div className="pt-4 border-t border-border/60 grid grid-cols-3 gap-4 max-w-lg">
                   <div>
-                    <div className="text-2xl font-bold text-foreground">6+</div>
-                    <div className="text-xs text-muted-foreground">Shipped Apps</div>
+                    <div className="text-2xl font-bold text-foreground">5+</div>
+                    <div className="text-xs text-muted-foreground">Shipped Projects</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-foreground">1+ Yr</div>
@@ -151,9 +113,9 @@ const Home = () => {
                   <div>
                     <div className="text-2xl font-bold text-emerald-400 flex items-center gap-1">
                       <ShieldCheck size={18} />
-                      <span>WCAG</span>
+                      <span>Full-Stack</span>
                     </div>
-                    <div className="text-xs text-muted-foreground">Accessible UI</div>
+                    <div className="text-xs text-muted-foreground">Modern Standards</div>
                   </div>
                 </div>
 
@@ -200,7 +162,7 @@ const Home = () => {
                   </div>
                   <div className="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl bg-card/95 backdrop-blur-md border border-border shadow-lg flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-semibold text-foreground">React &amp; TypeScript</span>
+                    <span className="text-xs font-semibold text-foreground">React &amp; Laravel</span>
                   </div>
                 </div>
               </div>
@@ -356,28 +318,28 @@ const Home = () => {
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-              {coreSkills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="card-surface p-6 rounded-2xl border border-border hover:border-primary/50 transition-all duration-300 flex flex-col items-center text-center space-y-3 group"
-                >
-                  <div className="p-3 rounded-2xl bg-muted/60 group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
-                    {skill.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-foreground text-base">{skill.name}</h3>
-                    <div className="mt-1">
-                      <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
-                        {skill.proficiency}
-                      </span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+              {primaryTechnologies.map((tech) => {
+                const IconComponent = tech.icon;
+                return (
+                  <div
+                    key={tech.name}
+                    className="card-surface p-5 rounded-2xl border border-border hover:border-primary/50 transition-all duration-300 flex flex-col items-center text-center space-y-3 group"
+                  >
+                    <div className="p-3 rounded-2xl bg-muted/60 group-hover:scale-110 transition-transform duration-300" aria-hidden="true">
+                      <IconComponent size={32} style={{ color: tech.color }} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground text-sm">{tech.name}</h3>
+                      <div className="mt-1">
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
+                          {tech.role}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    {skill.focus}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="text-center mt-12">
@@ -405,7 +367,7 @@ const Home = () => {
             </h2>
 
             <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Have an opening on your frontend team or a client project that needs high quality, accessible UI execution? Let's discuss your requirements.
+              Have an opening on your engineering team or a project that needs full-stack development across React and Laravel? Let's discuss your requirements.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">

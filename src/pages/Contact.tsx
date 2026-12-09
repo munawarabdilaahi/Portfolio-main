@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Github, Linkedin, Twitter, MessageSquare, Copy, Check, ExternalLink } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import PageMeta from '../components/PageMeta';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -66,7 +67,7 @@ const Contact = () => {
     {
       icon: <Twitter size={20} />,
       name: "Twitter / X",
-      url: "https://twitter.com/@munawarc78672",
+      url: "https://twitter.com/munawarc78672",
       handle: "@munawarc78672"
     },
     {
@@ -79,6 +80,10 @@ const Contact = () => {
 
   return (
     <PageTransition>
+      <PageMeta
+        title="Contact | Munawar Abdullahi Hussein — Full-Stack Developer"
+        description="Get in touch with Munawar Abdullahi Hussein, Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Open for freelance and full-time opportunities."
+      />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
