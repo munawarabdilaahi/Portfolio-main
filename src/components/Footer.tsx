@@ -42,9 +42,9 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="md:col-span-2 space-y-4">
             <div className="space-y-2">
-              <h3 className="text-2xl font-bold text-primary">
+              <p className="text-2xl font-bold text-primary">
                 Munawar
-              </h3>
+              </p>
               <p className="text-muted-foreground text-sm sm:text-base">
                 Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL
               </p>
@@ -74,7 +74,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground text-sm tracking-wide uppercase">Quick Links</h4>
+            <p className="font-semibold text-foreground text-sm tracking-wide uppercase">Quick Links</p>
             <nav aria-label="Footer navigation">
               <ul className="space-y-1.5">
                 {footerLinks.map((link) => (
@@ -93,7 +93,7 @@ const Footer = () => {
 
           {/* Contact Info & Status */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground text-sm tracking-wide uppercase">Get In Touch</h4>
+            <p className="font-semibold text-foreground text-sm tracking-wide uppercase">Get In Touch</p>
             <div className="space-y-2 text-sm text-muted-foreground">
               <a
                 href="mailto:munawarclaahi@gmail.com"

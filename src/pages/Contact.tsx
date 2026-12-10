@@ -82,7 +82,9 @@ const Contact = () => {
     <PageTransition>
       <PageMeta
         title="Contact | Munawar Abdullahi Hussein — Full-Stack Developer"
-        description="Get in touch with Munawar Abdullahi Hussein, Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Open for freelance and full-time opportunities."
+        description="Contact Munawar Abdullahi Hussein, Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Available for freelance and full-time roles."
+        pageType="ContactPage"
+        breadcrumbName="Contact"
       />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -46,7 +46,8 @@ const Home = () => {
     <PageTransition>
       <PageMeta
         title="Munawar Abdullahi Hussein — Full-Stack Developer"
-        description="Full-Stack Developer passionate about building modern, scalable, and user-focused web applications. Working across React, TypeScript, PHP, Laravel, and MySQL."
+        description="Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Building modern, scalable, and user-focused web applications."
+        pageType="ProfilePage"
       />
       <div className="min-h-screen pt-16">
         {/* Hero Section */}
@@ -67,7 +68,7 @@ const Home = () => {
                     <span className="text-primary">Abdullahi</span>
                   </h1>
 
-                  <div className="text-lg sm:text-xl text-muted-foreground flex items-center gap-2">
+                  <div className="text-lg sm:text-xl text-muted-foreground flex flex-wrap items-center gap-x-2 min-h-[3.5rem] sm:min-h-[1.75rem]">
                     <span>Specialized as</span>
                     <span className="text-foreground font-semibold">
                       <TypingEffect
@@ -156,7 +157,11 @@ const Home = () => {
                   <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border-2 border-primary/40 shadow-2xl bg-card">
                     <img
                       src={munawar}
-                      alt="Munawar Abdullahi Hussein"
+                      alt="Munawar Abdullahi Hussein — Full-Stack Developer portrait"
+                      width={864}
+                      height={1184}
+                      fetchPriority="high"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -241,6 +246,9 @@ const Home = () => {
                     <img
                       src={project.image}
                       alt={`${project.title} project screenshot`}
+                      width={1600}
+                      height={730}
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -281,6 +289,7 @@ const Home = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`View ${project.title} live demo`}
                           className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs rounded-lg transition-all"
                         >
                           <ExternalLink size={14} aria-hidden="true" />

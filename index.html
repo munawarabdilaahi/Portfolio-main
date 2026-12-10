@@ -9,19 +9,24 @@
     <meta name="theme-color" content="#8b5cf6" />
 
     <!-- Open Graph -->
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Munawar Abdullahi Hussein — Full-Stack Developer" />
     <meta property="og:description" content="Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Building modern, scalable, and user-focused web applications." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://injo.so/" />
     <meta property="og:image" content="https://injo.so/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Munawar Abdullahi Hussein — Full-Stack Developer Portfolio" />
     <meta property="og:site_name" content="Munawar — Portfolio" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@munawarc78672" />
     <meta name="twitter:title" content="Munawar Abdullahi Hussein — Full-Stack Developer" />
-    <meta name="twitter:description" content="Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL." />
+    <meta name="twitter:description" content="Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Building modern, scalable, and user-focused web applications." />
     <meta name="twitter:image" content="https://injo.so/og-image.png" />
+    <meta name="twitter:image:alt" content="Munawar Abdullahi Hussein — Full-Stack Developer Portfolio" />
 
     <!-- Canonical -->
     <link rel="canonical" href="https://injo.so/" />
@@ -29,10 +34,65 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Preconnect for performance -->
+    <!-- Preconnect & non-blocking font loading for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    </noscript>
+
+    <!-- Structured Data (Person & WebSite) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://injo.so/#person",
+            "name": "Munawar Abdullahi Hussein",
+            "alternateName": "Munawar Abdullahi",
+            "url": "https://injo.so/",
+            "image": "https://injo.so/og-image.png",
+            "jobTitle": "Full-Stack Developer",
+            "description": "Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL.",
+            "email": "mailto:munawarclaahi@gmail.com",
+            "telephone": "+252613697169",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mogadishu",
+              "addressCountry": "SO"
+            },
+            "knowsAbout": [
+              "Laravel",
+              "PHP",
+              "React",
+              "TypeScript",
+              "MySQL",
+              "JavaScript",
+              "Tailwind CSS"
+            ],
+            "knowsLanguage": ["English", "Somali"],
+            "sameAs": [
+              "https://github.com/munawarabdilaahi",
+              "https://www.linkedin.com/in/munawar-c-laahi-335453333/",
+              "https://twitter.com/munawarc78672"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://injo.so/#website",
+            "url": "https://injo.so/",
+            "name": "Munawar Abdullahi Hussein — Portfolio",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://injo.so/#person"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>

@@ -9,6 +9,8 @@ const About = () => {
       <PageMeta
         title="About Me | Munawar Abdullahi Hussein — Full-Stack Developer"
         description="Full-Stack Developer with Computer Science background, specializing in modern web applications with React, TypeScript, PHP, Laravel, and MySQL."
+        pageType="AboutPage"
+        breadcrumbName="About"
       />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -191,6 +193,12 @@ const About = () => {
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-accent transition-all duration-300 hover:scale-105"
                 >
                   View My Work
+                </Link>
+                <Link
+                  to="/skills"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-accent transition-all duration-300 hover:scale-105"
+                >
+                  Explore Tech Stack
                 </Link>
               </div>
             </section>

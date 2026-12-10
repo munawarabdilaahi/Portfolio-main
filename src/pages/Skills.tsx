@@ -22,8 +22,10 @@ const Skills = () => {
   return (
     <PageTransition>
       <PageMeta
-        title="Skills & Technologies | Munawar Abdullahi Hussein — Full-Stack Developer"
+        title="Skills & Technologies | Munawar Abdullahi Hussein"
         description="Comprehensive technical inventory of Munawar Abdullahi Hussein, Full-Stack Developer specializing in Laravel, PHP, React, TypeScript, and MySQL."
+        pageType="WebPage"
+        breadcrumbName="Skills"
       />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,7 +41,7 @@ const Skills = () => {
               </span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              A structured breakdown of my core full-stack stack, backend architecture, relational database design, and modern tooling.
+              A structured breakdown of my core full-stack engineering skills, backend architecture, relational database design, and modern tooling.
             </p>
           </div>
 
@@ -180,9 +182,15 @@ const Skills = () => {
               </div>
             </div>
 
-            <div className="pt-6">
-              <Link to="/contact" className="btn-hero inline-flex items-center gap-2">
+            <div className="pt-6 flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/contact" className="btn-hero inline-flex items-center justify-center gap-2">
                 Let's Build Together
+              </Link>
+              <Link
+                to="/projects"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 transition-all font-medium"
+              >
+                View Applied Projects
               </Link>
             </div>
           </section>

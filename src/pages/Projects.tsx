@@ -10,6 +10,8 @@ const Projects = () => {
       <PageMeta
         title="Projects | Munawar Abdullahi Hussein — Full-Stack Developer"
         description="Showcase of web applications, integrations, and ongoing full-stack software development by Munawar Abdullahi Hussein."
+        pageType="CollectionPage"
+        breadcrumbName="Projects"
       />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +39,7 @@ const Projects = () => {
               </div>
               <div>
                 <div className="inline-flex items-center gap-2">
-                  <h3 className="font-bold text-foreground text-base">Backend Architecture in Progress</h3>
+                  <h2 className="font-bold text-foreground text-base">Backend Architecture in Progress</h2>
                   <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                     Approaching Production
                   </span>
@@ -72,6 +74,9 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={`${project.title} screenshot`}
+                      width={1600}
+                      height={730}
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -118,6 +123,7 @@ const Projects = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`View ${project.title} live demo`}
                           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm rounded-lg transition-all duration-200"
                         >
                           <ExternalLink size={16} aria-hidden="true" />
@@ -155,6 +161,9 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={`${project.title} screenshot`}
+                      width={1600}
+                      height={730}
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -192,6 +201,7 @@ const Projects = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`View ${project.title} live demo`}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
                         >
                           <Eye size={14} aria-hidden="true" />
