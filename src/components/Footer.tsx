@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, Heart, ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -41,10 +42,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* Brand Section */}
           <div className="md:col-span-2 space-y-4">
-            <div className="space-y-2">
-              <p className="text-2xl font-bold text-primary">
-                Munawar
-              </p>
+            <div className="space-y-2.5">
+              <Link
+                to="/"
+                aria-label="Munawar — Home"
+                className="group inline-flex items-center rounded-lg py-0.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <BrandLogo size="lg" />
+              </Link>
               <p className="text-muted-foreground text-sm sm:text-base">
                 Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL
               </p>
@@ -63,7 +68,7 @@ const Footer = () => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-muted text-foreground hover:bg-primary hover:text-primary-foreground border border-border transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-muted text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary border border-border transition-all duration-300 hover:scale-105 hover:shadow-emerald active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   aria-label={social.label}
                 >
                   {social.icon}
@@ -81,7 +86,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.path}
-                      className="inline-flex items-center min-h-[36px] py-1 text-sm text-muted-foreground hover:text-primary transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
+                      className="inline-flex items-center min-h-[36px] py-1 text-sm text-muted-foreground hover:text-primary-soft transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
                     >
                       {link.name}
                     </Link>
@@ -97,20 +102,20 @@ const Footer = () => {
             <div className="space-y-2 text-sm text-muted-foreground">
               <a
                 href="mailto:munawarclaahi@gmail.com"
-                className="block hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
+                className="block hover:text-primary-soft transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
               >
                 munawarclaahi@gmail.com
               </a>
               <a
                 href="tel:+252613697169"
-                className="block hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
+                className="block hover:text-primary-soft transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
               >
                 +252 613697169
               </a>
             </div>
 
             <div className="pt-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-xs font-medium text-primary">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs font-medium text-primary-soft">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
                 <span>Available for projects</span>
               </div>
@@ -121,15 +126,13 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="mt-12 pt-8 border-t border-border/70 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground text-center sm:text-left">
-            <span>&copy; {currentYear} Munawar Abdullahi Hussein. Made with</span>
-            <Heart size={14} className="text-primary fill-primary/30" aria-hidden="true" />
-            <span>using React &amp; Tailwind CSS</span>
+            <span>&copy; {currentYear} Munawar Abdullahi </span>
           </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-primary hover:bg-primary-bright text-primary-foreground shadow-emerald hover:shadow-emerald-hover transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             aria-label="Back to top"
           >
             <ArrowUp size={18} aria-hidden="true" />

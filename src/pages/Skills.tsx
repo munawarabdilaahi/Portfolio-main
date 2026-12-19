@@ -31,12 +31,12 @@ const Skills = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold uppercase tracking-wider text-primary mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs font-semibold uppercase tracking-wider text-primary-soft shadow-[0_0_16px_rgba(16,185,129,0.14)] mb-4">
               <Sparkles size={14} aria-hidden="true" />
               <span>Full-Stack Technical Foundation</span>
             </div>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-              <span className="text-primary">
+              <span className="text-primary-bright">
                 Skills &amp; Technologies
               </span>
             </h1>
@@ -113,7 +113,7 @@ const Skills = () => {
                             <span className="font-medium text-foreground/80">Scope: </span>
                             {skill.scope}
                           </p>
-                          <p className="text-xs text-primary/90 font-mono">
+                          <p className="text-xs text-primary-soft font-mono">
                             ↳ {skill.patterns}
                           </p>
                         </div>
@@ -163,20 +163,20 @@ const Skills = () => {
             </p>
 
             <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto pt-4">
-              <div className="p-4 rounded-xl bg-background border border-border/80 text-left space-y-2">
-                <div className="text-2xl font-bold text-primary">Full-Stack</div>
+              <div className="p-4 rounded-xl bg-background border border-border/80 hover:border-primary/40 transition-colors text-left space-y-2">
+                <div className="text-2xl font-bold text-primary-bright">Full-Stack</div>
                 <div className="text-sm font-semibold text-foreground">End-to-End Capabilities</div>
                 <p className="text-xs text-muted-foreground">Integrating responsive React frontends with structured Laravel &amp; MySQL backends.</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-background border border-border/80 text-left space-y-2">
-                <div className="text-2xl font-bold text-primary">100%</div>
+              <div className="p-4 rounded-xl bg-background border border-border/80 hover:border-primary/40 transition-colors text-left space-y-2">
+                <div className="text-2xl font-bold text-primary-bright">100%</div>
                 <div className="text-sm font-semibold text-foreground">Type Safety &amp; Clean Code</div>
                 <p className="text-xs text-muted-foreground">Strict TypeScript compilation, structured Form Requests, and defensive validations.</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-background border border-border/80 text-left space-y-2">
-                <div className="text-2xl font-bold text-primary">&lt;1s</div>
+              <div className="p-4 rounded-xl bg-background border border-border/80 hover:border-primary/40 transition-colors text-left space-y-2">
+                <div className="text-2xl font-bold text-primary-bright">&lt;1s</div>
                 <div className="text-sm font-semibold text-foreground">Performance &amp; Efficiency</div>
                 <p className="text-xs text-muted-foreground">Optimized database joins, eager loading to prevent N+1 queries, and lightweight client bundling.</p>
               </div>
@@ -188,7 +188,7 @@ const Skills = () => {
               </Link>
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 transition-all font-medium"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 hover:text-primary-soft transition-all font-medium"
               >
                 View Applied Projects
               </Link>

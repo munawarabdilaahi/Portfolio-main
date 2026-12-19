@@ -23,17 +23,17 @@ async function createOgImage() {
   <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0b0f19" />
-        <stop offset="50%" stop-color="#0e1424" />
-        <stop offset="100%" stop-color="#070a10" />
+        <stop offset="0%" stop-color="#0b0e14" />
+        <stop offset="50%" stop-color="#0f141d" />
+        <stop offset="100%" stop-color="#070a0f" />
       </linearGradient>
-      <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#8b5cf6" />
-        <stop offset="100%" stop-color="#a78bfa" />
+      <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#10B981" />
+        <stop offset="100%" stop-color="#00E5A0" />
       </linearGradient>
       <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.6" />
-        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.2" />
+        <stop offset="0%" stop-color="#10B981" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#059669" stop-opacity="0.2" />
       </linearGradient>
     </defs>
 
@@ -41,52 +41,57 @@ async function createOgImage() {
     <rect width="${width}" height="${height}" fill="url(#bg)" />
 
     <!-- Outer card border -->
-    <rect x="30" y="30" width="1140" height="570" rx="24" fill="#111726" fill-opacity="0.6" stroke="url(#borderGrad)" stroke-width="2" />
+    <rect x="30" y="30" width="1140" height="570" rx="24" fill="#10151f" fill-opacity="0.72" stroke="url(#borderGrad)" stroke-width="2" />
+
+    <!-- Brand Mark: </> Munawar -->
+    <g transform="translate(80, 72)">
+      <path d="M12 10L4 18L12 26" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M21 7L15 29" stroke="#00E5A0" stroke-width="3" stroke-linecap="round" fill="none" />
+      <path d="M24 10L32 18L24 26" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <text x="44" y="26" font-family="sans-serif" font-size="24" font-weight="800" fill="#10B981">Munawar</text>
+    </g>
 
     <!-- Top Status Badge -->
-    <g transform="translate(80, 85)">
-      <rect width="280" height="36" rx="18" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.3" stroke-width="1.5" />
-      <circle cx="22" cy="18" r="5" fill="#10b981" />
-      <text x="38" y="23" font-family="sans-serif" font-size="13" font-weight="600" fill="#34d399">AVAILABLE FOR ROLES</text>
+    <g transform="translate(80, 126)">
+      <rect width="270" height="34" rx="17" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.5" />
+      <circle cx="20" cy="17" r="5" fill="#10B981" />
+      <text x="36" y="22" font-family="sans-serif" font-size="13" font-weight="600" fill="#34D399">AVAILABLE FOR ROLES</text>
     </g>
 
     <!-- Name and Title -->
-    <text x="80" y="195" font-family="sans-serif" font-size="54" font-weight="800" fill="#ffffff">Munawar <tspan fill="url(#purpleGrad)">Abdullahi</tspan></text>
-    <text x="80" y="255" font-family="sans-serif" font-size="32" font-weight="700" fill="#8b5cf6">Full-Stack Developer</text>
+    <text x="80" y="228" font-family="sans-serif" font-size="54" font-weight="800" fill="#ffffff">Munawar <tspan fill="url(#emeraldGrad)">Abdullahi</tspan></text>
+    <text x="80" y="284" font-family="sans-serif" font-size="30" font-weight="700" fill="#34D399">Full-Stack Developer</text>
 
     <!-- Value Proposition -->
-    <text x="80" y="318" font-family="sans-serif" font-size="20" font-weight="400" fill="#94a3b8">Building modern, scalable, and user-focused web applications</text>
-    <text x="80" y="350" font-family="sans-serif" font-size="20" font-weight="400" fill="#94a3b8">across React, TypeScript, PHP, Laravel, and MySQL.</text>
+    <text x="80" y="344" font-family="sans-serif" font-size="20" font-weight="400" fill="#94a3b8">Building modern, scalable, and user-focused web applications</text>
+    <text x="80" y="376" font-family="sans-serif" font-size="20" font-weight="400" fill="#94a3b8">across React, TypeScript, PHP, Laravel, and MySQL.</text>
 
     <!-- Tech Stack Pills -->
-    <g transform="translate(80, 410)">
-      <!-- Laravel -->
-      <rect x="0" y="0" width="105" height="40" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="52" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#f87171" text-anchor="middle">Laravel</text>
+    <g transform="translate(80, 428)">
+      <rect x="0" y="0" width="105" height="40" rx="10" fill="#161d29" stroke="#263144" />
+      <text x="52" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#34D399" text-anchor="middle">Laravel</text>
 
-      <!-- PHP -->
-      <rect x="117" y="0" width="75" height="40" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="154" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#a5b4fc" text-anchor="middle">PHP</text>
+      <rect x="117" y="0" width="75" height="40" rx="10" fill="#161d29" stroke="#263144" />
+      <text x="154" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#34D399" text-anchor="middle">PHP</text>
 
-      <!-- React -->
-      <rect x="204" y="0" width="85" height="40" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="246" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#67e8f9" text-anchor="middle">React</text>
+      <rect x="204" y="0" width="85" height="40" rx="10" fill="#161d29" stroke="#263144" />
+      <text x="246" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#34D399" text-anchor="middle">React</text>
 
-      <!-- TypeScript -->
-      <rect x="301" y="0" width="130" height="40" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="366" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#60a5fa" text-anchor="middle">TypeScript</text>
+      <rect x="301" y="0" width="130" height="40" rx="10" fill="#161d29" stroke="#263144" />
+      <text x="366" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#34D399" text-anchor="middle">TypeScript</text>
 
-      <!-- MySQL -->
-      <rect x="443" y="0" width="95" height="40" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="490" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#fbbf24" text-anchor="middle">MySQL</text>
+      <rect x="443" y="0" width="95" height="40" rx="10" fill="#161d29" stroke="#263144" />
+      <text x="490" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#34D399" text-anchor="middle">MySQL</text>
 
-      <!-- Tailwind CSS -->
-      <rect x="550" y="0" width="140" height="40" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="620" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#38bdf8" text-anchor="middle">Tailwind CSS</text>
+      <rect x="550" y="0" width="140" height="40" rx="10" fill="#161d29" stroke="#263144" />
+      <text x="620" y="25" font-family="sans-serif" font-size="15" font-weight="600" fill="#34D399" text-anchor="middle">Tailwind CSS</text>
     </g>
 
+    <!-- Portrait Emerald Ring -->
+    <circle cx="930" cy="310" r="156" fill="none" stroke="#10B981" stroke-opacity="0.55" stroke-width="4" />
+
     <!-- Footer URL -->
-    <text x="80" y="530" font-family="sans-serif" font-size="18" font-weight="600" fill="#64748b">injo.so</text>
+    <text x="80" y="542" font-family="sans-serif" font-size="18" font-weight="600" fill="#34D399">injo.so</text>
   </svg>
   `;
 
@@ -104,7 +109,13 @@ async function createOgImage() {
     .png()
     .toFile('public/og-image.png');
 
+  // Generate PNG favicon fallbacks from public/favicon.svg
+  const faviconSvg = fs.readFileSync('public/favicon.svg');
+  await sharp(faviconSvg).resize(32, 32).png().toFile('public/favicon-32x32.png');
+  await sharp(faviconSvg).resize(180, 180).png().toFile('public/apple-touch-icon.png');
+
   console.log('Successfully created public/og-image.png, size:', fs.statSync('public/og-image.png').size, 'bytes');
+  console.log('Successfully created public/favicon-32x32.png and public/apple-touch-icon.png');
 }
 
 createOgImage().catch(console.error);

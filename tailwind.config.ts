@@ -22,6 +22,9 @@ export default {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
+          bright: "hsl(var(--primary-bright))",
+          deep: "hsl(var(--primary-deep))",
+          soft: "hsl(var(--primary-soft))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -76,6 +79,8 @@ export default {
       },
       boxShadow: {
         card: "var(--shadow-card)",
+        emerald: "var(--shadow-emerald)",
+        "emerald-hover": "var(--shadow-emerald-hover)",
       },
       keyframes: {
         "accordion-down": {

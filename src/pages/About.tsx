@@ -17,7 +17,7 @@ const About = () => {
           {/* Header */}
           <div className="text-center mb-16 animate-fade-in">
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-              <span className="text-primary">
+              <span className="text-primary-bright">
                 About Me
               </span>
             </h1>
@@ -64,7 +64,7 @@ const About = () => {
               <div className="space-y-6">
                 <div className="border-l-2 border-primary pl-6">
                   <h3 className="text-xl font-semibold mb-2">Bachelor of Science in Computer Science</h3>
-                  <p className="text-primary font-medium mb-2">University of Somalia — 2024–Present</p>
+                  <p className="text-primary-soft font-medium mb-2">University of Somalia — 2024–Present</p>
                   <p className="text-muted-foreground">
                     Currently pursuing a degree in Computer Science with a focus on software engineering
                     and web development. Building a strong foundation in algorithms, data structures,
@@ -73,7 +73,7 @@ const About = () => {
                 </div>
                 <div className="border-l-2 border-primary pl-6">
                   <h3 className="text-xl font-semibold mb-2">Frontend Development Certification</h3>
-                  <p className="text-primary font-medium mb-2">Rise Academy — September 2025</p>
+                  <p className="text-primary-soft font-medium mb-2">Rise Academy — September 2025</p>
                   <p className="text-muted-foreground">
                     Comprehensive program covering React, JavaScript ES6+, responsive design, and modern frontend practices.
                     Built multiple interactive web applications and mastered component-based architecture.
@@ -81,7 +81,7 @@ const About = () => {
                 </div>
                 <div className="border-l-2 border-primary pl-6">
                   <h3 className="text-xl font-semibold mb-2">UI/UX Design Fundamentals</h3>
-                  <p className="text-primary font-medium mb-2">Google UX Design Certificate • 2025</p>
+                  <p className="text-primary-soft font-medium mb-2">Google UX Design Certificate • 2025</p>
                   <p className="text-muted-foreground">
                     Learned user-centered design principles, prototyping, and accessibility standards.
                     Completed hands-on projects focusing on creating intuitive user experiences.
@@ -190,13 +190,13 @@ const About = () => {
                 </Link>
                 <Link
                   to="/projects"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-accent transition-all duration-300 hover:scale-105"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 hover:text-primary-soft transition-all duration-300 font-medium"
                 >
                   View My Work
                 </Link>
                 <Link
                   to="/skills"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-accent transition-all duration-300 hover:scale-105"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 hover:text-primary-soft transition-all duration-300 font-medium"
                 >
                   Explore Tech Stack
                 </Link>
