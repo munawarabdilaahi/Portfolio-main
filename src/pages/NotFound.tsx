@@ -2,6 +2,7 @@ import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Home } from "lucide-react";
 import PageMeta from "../components/PageMeta";
+import BrandLogo from "../components/BrandLogo";
 
 const NotFound = () => {
   const location = useLocation();
@@ -18,7 +19,10 @@ const NotFound = () => {
         noIndex
       />
       <div className="text-center space-y-6 px-4">
-        <h1 className="text-6xl lg:text-8xl font-extrabold text-primary">
+        <div className="flex justify-center">
+          <BrandLogo size="md" />
+        </div>
+        <h1 className="text-6xl lg:text-8xl font-extrabold text-primary-bright">
           404
         </h1>
         <p className="text-xl lg:text-2xl text-muted-foreground">Oops! Page not found</p>

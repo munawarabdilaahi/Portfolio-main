@@ -10,17 +10,19 @@ const Projects = () => {
       <PageMeta
         title="Projects | Munawar Abdullahi Hussein — Full-Stack Developer"
         description="Showcase of web applications, integrations, and ongoing full-stack software development by Munawar Abdullahi Hussein."
+        pageType="CollectionPage"
+        breadcrumbName="Projects"
       />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold uppercase tracking-wider text-primary mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs font-semibold uppercase tracking-wider text-primary-soft shadow-[0_0_16px_rgba(16,185,129,0.14)] mb-4">
               <Sparkles size={14} aria-hidden="true" />
               <span>Selected Work &amp; Case Studies</span>
             </div>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-              <span className="text-primary">
+              <span className="text-primary-bright">
                 Featured Projects
               </span>
             </h1>
@@ -30,15 +32,16 @@ const Projects = () => {
           </div>
 
           {/* Backend In-Progress Notice */}
-          <div className="mb-12 p-6 rounded-2xl bg-card border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-slide-up">
+          <div className="mb-12 p-6 rounded-2xl bg-card border border-primary/35 shadow-[0_0_24px_rgba(16,185,129,0.10)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-slide-up">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-primary/10 text-primary">
+              <div className="p-3 rounded-xl bg-primary/10 text-primary border border-primary/20">
                 <Server size={24} />
               </div>
               <div>
-                <div className="inline-flex items-center gap-2">
-                  <h3 className="font-bold text-foreground text-base">Backend Architecture in Progress</h3>
-                  <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <div className="inline-flex flex-wrap items-center gap-2">
+                  <h2 className="font-bold text-foreground text-base">Backend Architecture in Progress</h2>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-primary/10 text-primary-soft border border-primary/25">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" aria-hidden="true" />
                     Approaching Production
                   </span>
                 </div>
@@ -72,6 +75,9 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={`${project.title} screenshot`}
+                      width={1600}
+                      height={730}
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -84,18 +90,18 @@ const Projects = () => {
 
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                      <div className="text-xs font-mono uppercase tracking-wider text-primary-soft font-semibold">
                         {project.role}
                       </div>
-                      <h3 className="text-2xl font-bold group-hover:text-primary transition-colors duration-300">
+                      <h3 className="text-2xl font-bold group-hover:text-primary-soft transition-colors duration-300">
                         {project.title}
                       </h3>
                       <p className="text-muted-foreground text-sm leading-relaxed">
                         {project.description}
                       </p>
                       {project.outcome && (
-                        <div className="p-3 rounded-lg bg-primary/5 border border-primary/10 text-xs text-foreground/90">
-                          <span className="font-semibold text-primary">Outcome: </span>
+                        <div className="p-3 rounded-lg bg-primary/5 border border-primary/15 text-xs text-foreground/90">
+                          <span className="font-semibold text-primary-soft">Outcome: </span>
                           {project.outcome}
                         </div>
                       )}
@@ -118,7 +124,8 @@ const Projects = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm rounded-lg transition-all duration-200"
+                          aria-label={`View ${project.title} live demo`}
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary hover:bg-primary-bright text-primary-foreground font-semibold text-sm rounded-lg transition-all duration-200 shadow-emerald"
                         >
                           <ExternalLink size={16} aria-hidden="true" />
                           <span>Live Demo</span>
@@ -127,7 +134,7 @@ const Projects = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-border hover:border-primary/50 text-foreground hover:text-primary bg-card text-sm font-medium rounded-lg transition-all duration-200"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-border hover:border-primary/50 text-foreground hover:text-primary-soft bg-card text-sm font-medium rounded-lg transition-all duration-200"
                           aria-label={`View ${project.title} source code on GitHub`}
                         >
                           <Github size={16} aria-hidden="true" />
@@ -155,6 +162,9 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={`${project.title} screenshot`}
+                      width={1600}
+                      height={730}
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -163,11 +173,11 @@ const Projects = () => {
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-xs font-mono uppercase tracking-wider text-primary">
+                        <span className="text-xs font-mono uppercase tracking-wider text-primary-soft">
                           {project.category}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold group-hover:text-primary transition-colors duration-300">
+                      <h3 className="text-lg font-bold group-hover:text-primary-soft transition-colors duration-300">
                         {project.title}
                       </h3>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
@@ -192,7 +202,8 @@ const Projects = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                          aria-label={`View ${project.title} live demo`}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-soft hover:text-primary-bright hover:underline"
                         >
                           <Eye size={14} aria-hidden="true" />
                           <span>View Demo</span>

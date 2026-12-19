@@ -82,18 +82,20 @@ const Contact = () => {
     <PageTransition>
       <PageMeta
         title="Contact | Munawar Abdullahi Hussein — Full-Stack Developer"
-        description="Get in touch with Munawar Abdullahi Hussein, Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Open for freelance and full-time opportunities."
+        description="Contact Munawar Abdullahi Hussein, Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Available for freelance and full-time roles."
+        pageType="ContactPage"
+        breadcrumbName="Contact"
       />
       <div className="min-h-screen pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold uppercase tracking-wider text-primary mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs font-semibold uppercase tracking-wider text-primary-soft shadow-[0_0_16px_rgba(16,185,129,0.14)] mb-4">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
               <span>Available for New Projects</span>
             </div>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-              <span className="text-primary">
+              <span className="text-primary-bright">
                 Get In Touch
               </span>
             </h1>
@@ -113,13 +115,13 @@ const Contact = () => {
                   </h2>
                   <button
                     onClick={() => handleCopy(emailAddress, 'email')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-lg bg-muted hover:bg-primary/10 hover:text-primary transition-colors border border-border"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-lg bg-muted hover:bg-primary/10 hover:text-primary-soft transition-colors border border-border"
                     title="Copy email to clipboard"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check size={14} className="text-emerald-500" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <Check size={14} className="text-primary" />
+                        <span className="text-primary-soft">Copied!</span>
                       </>
                     ) : (
                       <>
@@ -139,20 +141,20 @@ const Contact = () => {
                     <p className="text-sm text-muted-foreground max-w-md mx-auto">
                       Your default mail application should have opened with your draft pre-populated. If not, feel free to email me directly:
                     </p>
-                    <div className="inline-flex items-center gap-2 p-3 rounded-lg bg-muted text-sm font-mono text-primary font-semibold">
+                    <div className="inline-flex items-center gap-2 p-3 rounded-lg bg-muted text-sm font-mono text-primary-soft font-semibold">
                       {emailAddress}
                       <button
                         onClick={() => handleCopy(emailAddress, 'email')}
                         className="p-1 hover:text-foreground"
                         aria-label="Copy email address"
                       >
-                        {copiedEmail ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
+                        {copiedEmail ? <Check size={16} className="text-primary" /> : <Copy size={16} />}
                       </button>
                     </div>
                     <div>
                       <button
                         onClick={() => setSubmitted(false)}
-                        className="text-primary hover:underline text-sm font-medium mt-2"
+                        className="text-primary-soft hover:text-primary-bright hover:underline text-sm font-medium mt-2"
                       >
                         ← Write another message
                       </button>
@@ -237,7 +239,7 @@ const Contact = () => {
                     >
                       {isSubmitting ? (
                         <>
-                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                          <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" aria-hidden="true" />
                           <span>Preparing Email Draft...</span>
                         </>
                       ) : (
@@ -267,7 +269,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Direct Email</div>
-                        <a href={`mailto:${emailAddress}`} className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                        <a href={`mailto:${emailAddress}`} className="text-sm font-semibold text-foreground hover:text-primary-soft transition-colors">
                           {emailAddress}
                         </a>
                       </div>
@@ -277,7 +279,7 @@ const Contact = () => {
                       className="p-2 rounded-lg bg-background hover:bg-card border border-border text-muted-foreground hover:text-foreground transition-all"
                       aria-label="Copy email"
                     >
-                      {copiedEmail ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
+                      {copiedEmail ? <Check size={16} className="text-primary" /> : <Copy size={16} />}
                     </button>
                   </div>
 
@@ -289,7 +291,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Phone / WhatsApp</div>
-                        <a href="tel:+252613697169" className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                        <a href="tel:+252613697169" className="text-sm font-semibold text-foreground hover:text-primary-soft transition-colors">
                           {phoneNumber}
                         </a>
                       </div>
@@ -299,7 +301,7 @@ const Contact = () => {
                       className="p-2 rounded-lg bg-background hover:bg-card border border-border text-muted-foreground hover:text-foreground transition-all"
                       aria-label="Copy phone number"
                     >
-                      {copiedPhone ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
+                      {copiedPhone ? <Check size={16} className="text-primary" /> : <Copy size={16} />}
                     </button>
                   </div>
 
@@ -334,7 +336,7 @@ const Contact = () => {
                         {social.icon}
                       </div>
                       <div className="overflow-hidden">
-                        <div className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
+                        <div className="text-xs font-semibold text-foreground group-hover:text-primary-soft transition-colors">
                           {social.name}
                         </div>
                         <div className="text-[11px] text-muted-foreground truncate">

@@ -7,13 +7,14 @@ import munawar from '../assets/munawar.webp';
 import { featuredProjects } from '../data/projects';
 import { primaryTechnologies } from '../data/skills';
 
+const HERO_ROLES = [
+  'Full-Stack Developer',
+  'React & TypeScript Specialist',
+  'PHP & Laravel Developer',
+  'Modern Web Engineer'
+];
+
 const Home = () => {
-  const roles = [
-    'Full-Stack Developer',
-    'React & TypeScript Specialist',
-    'PHP & Laravel Developer',
-    'Modern Web Engineer'
-  ];
 
   const processSteps = [
     {
@@ -46,7 +47,8 @@ const Home = () => {
     <PageTransition>
       <PageMeta
         title="Munawar Abdullahi Hussein — Full-Stack Developer"
-        description="Full-Stack Developer passionate about building modern, scalable, and user-focused web applications. Working across React, TypeScript, PHP, Laravel, and MySQL."
+        description="Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Building modern, scalable, and user-focused web applications."
+        pageType="ProfilePage"
       />
       <div className="min-h-screen pt-16">
         {/* Hero Section */}
@@ -57,21 +59,21 @@ const Home = () => {
               <div className="lg:col-span-7 space-y-8 animate-slide-up">
                 <div className="space-y-4">
                   {/* Status Eyebrow */}
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold tracking-wide text-emerald-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs font-semibold tracking-wide text-primary-soft shadow-[0_0_16px_rgba(16,185,129,0.12)]">
+                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
                     <span>Available for Freelance &amp; Full-Time Roles</span>
                   </div>
 
                   <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
                     <span className="text-foreground">Munawar </span>
-                    <span className="text-primary">Abdullahi</span>
+                    <span className="text-primary-bright">Abdullahi</span>
                   </h1>
 
-                  <div className="text-lg sm:text-xl text-muted-foreground flex items-center gap-2">
+                  <div className="text-lg sm:text-xl text-muted-foreground flex flex-wrap items-center gap-x-2 min-h-[3.5rem] sm:min-h-[1.75rem]">
                     <span>Specialized as</span>
                     <span className="text-foreground font-semibold">
                       <TypingEffect
-                        texts={roles}
+                        texts={HERO_ROLES}
                         speed={90}
                         deleteSpeed={45}
                         delay={1800}
@@ -93,7 +95,7 @@ const Home = () => {
 
                   <Link
                     to="/contact"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 transition-all duration-300 font-medium"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 hover:text-primary-soft transition-all duration-300 font-medium"
                   >
                     <Mail size={18} aria-hidden="true" />
                     <span>Start a Conversation</span>
@@ -101,18 +103,18 @@ const Home = () => {
                 </div>
 
                 {/* Proof Badges Strip */}
-                <div className="pt-4 border-t border-border/60 grid grid-cols-3 gap-4 max-w-lg">
+                <div className="pt-4 border-t border-border/60 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
                   <div>
-                    <div className="text-2xl font-bold text-foreground">5+</div>
+                    <div className="text-xl sm:text-2xl font-bold text-foreground">5+</div>
                     <div className="text-xs text-muted-foreground">Shipped Projects</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-foreground">1+ Yr</div>
+                    <div className="text-xl sm:text-2xl font-bold text-foreground">1+ Yr</div>
                     <div className="text-xs text-muted-foreground">Production Work</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-emerald-400 flex items-center gap-1">
-                      <ShieldCheck size={18} />
+                    <div className="text-lg sm:text-2xl font-bold text-primary-soft flex items-center gap-1 whitespace-nowrap">
+                      <ShieldCheck size={18} className="text-primary shrink-0" aria-hidden="true" />
                       <span>Full-Stack</span>
                     </div>
                     <div className="text-xs text-muted-foreground">Modern Standards</div>
@@ -127,7 +129,7 @@ const Home = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub Profile"
-                    className="p-2.5 rounded-lg bg-card hover:bg-primary hover:text-primary-foreground border border-border transition-all duration-200"
+                    className="p-2.5 rounded-lg bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-emerald border border-border transition-all duration-200"
                   >
                     <Github size={18} />
                   </a>
@@ -136,14 +138,14 @@ const Home = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn Profile"
-                    className="p-2.5 rounded-lg bg-card hover:bg-primary hover:text-primary-foreground border border-border transition-all duration-200"
+                    className="p-2.5 rounded-lg bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-emerald border border-border transition-all duration-200"
                   >
                     <Linkedin size={18} />
                   </a>
                   <a
                     href="mailto:munawarclaahi@gmail.com"
                     aria-label="Send direct email"
-                    className="p-2.5 rounded-lg bg-card hover:bg-primary hover:text-primary-foreground border border-border transition-all duration-200"
+                    className="p-2.5 rounded-lg bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-emerald border border-border transition-all duration-200"
                   >
                     <Mail size={18} />
                   </a>
@@ -153,15 +155,19 @@ const Home = () => {
               {/* Right Column - Profile Image */}
               <div className="lg:col-span-5 flex justify-center animate-float">
                 <div className="relative">
-                  <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border-2 border-primary/40 shadow-2xl bg-card">
+                  <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border-2 border-primary/60 shadow-[0_0_38px_rgba(16,185,129,0.20)] bg-card">
                     <img
                       src={munawar}
-                      alt="Munawar Abdullahi Hussein"
+                      alt="Munawar Abdullahi Hussein — Full-Stack Developer portrait"
+                      width={864}
+                      height={1184}
+                      fetchPriority="high"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl bg-card/95 backdrop-blur-md border border-border shadow-lg flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <div className="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl bg-card/95 backdrop-blur-md border border-primary/35 shadow-lg flex items-center gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" aria-hidden="true" />
                     <span className="text-xs font-semibold text-foreground">React &amp; Laravel</span>
                   </div>
                 </div>
@@ -171,10 +177,10 @@ const Home = () => {
         </section>
 
         {/* How I Work / Process Section */}
-        <section className="py-20 bg-muted/30 border-y border-border/60">
+        <section className="py-20 bg-muted/30 border-y border-primary/15">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold uppercase tracking-wider text-primary">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/35 text-xs font-semibold uppercase tracking-wider text-primary-soft shadow-[0_0_20px_rgba(16,185,129,0.20)]">
                 <Sparkles size={14} aria-hidden="true" />
                 <span>Workflow &amp; Methods</span>
               </div>
@@ -191,7 +197,7 @@ const Home = () => {
                   className="card-surface p-6 rounded-2xl border border-border hover:border-primary/50 transition-all duration-300 relative group"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono font-bold px-2 py-1 rounded bg-primary/10 text-primary">
+                    <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-primary/10 border border-primary/20 text-primary-soft">
                       {step.number}
                     </span>
                     <div className="p-2 rounded-lg bg-card text-foreground group-hover:text-primary transition-colors">
@@ -213,7 +219,7 @@ const Home = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
               <div className="space-y-2">
-                <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                <div className="text-xs font-mono uppercase tracking-wider text-primary-soft font-semibold">
                   Real-World Work
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Selected Case Studies</h2>
@@ -224,7 +230,7 @@ const Home = () => {
 
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline group"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary-soft hover:text-primary-bright hover:underline group"
               >
                 <span>View all 5 projects</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -235,12 +241,15 @@ const Home = () => {
               {featuredProjects.map((project) => (
                 <article
                   key={project.title}
-                  className="bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 hover:shadow-[0_0_24px_rgba(16,185,129,0.14)] transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div className="relative overflow-hidden bg-muted/40 aspect-[16/10]">
                     <img
                       src={project.image}
                       alt={`${project.title} project screenshot`}
+                      width={1600}
+                      height={730}
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -253,10 +262,10 @@ const Home = () => {
 
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                      <div className="text-xs font-mono uppercase tracking-wider text-primary-soft font-semibold">
                         {project.role}
                       </div>
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary-soft transition-colors">
                         {project.title}
                       </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
@@ -281,7 +290,8 @@ const Home = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs rounded-lg transition-all"
+                          aria-label={`View ${project.title} live demo`}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-primary hover:bg-primary-bright text-primary-foreground font-semibold text-xs rounded-lg transition-all shadow-emerald"
                         >
                           <ExternalLink size={14} aria-hidden="true" />
                           <span>Live Demo</span>
@@ -290,7 +300,7 @@ const Home = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-border hover:border-primary/50 text-foreground hover:text-primary bg-card text-xs font-medium rounded-lg transition-all"
+                          className="inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-border hover:border-primary/50 text-foreground hover:text-primary-soft bg-card text-xs font-medium rounded-lg transition-all"
                           aria-label={`View ${project.title} source code`}
                         >
                           <Github size={14} aria-hidden="true" />
@@ -309,7 +319,7 @@ const Home = () => {
         <section className="py-20 bg-muted/30 border-t border-border/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center space-y-4 max-w-2xl mx-auto mb-16">
-              <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+              <div className="text-xs font-mono uppercase tracking-wider text-primary-soft font-semibold">
                 Technical Foundation
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Technologies &amp; Proficiency</h2>
@@ -332,7 +342,7 @@ const Home = () => {
                     <div>
                       <h3 className="font-bold text-foreground text-sm">{tech.name}</h3>
                       <div className="mt-1">
-                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-primary/10 text-primary-soft border border-primary/25">
                           {tech.role}
                         </span>
                       </div>
@@ -345,7 +355,7 @@ const Home = () => {
             <div className="text-center mt-12">
               <Link
                 to="/skills"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary-soft hover:text-primary-bright hover:underline"
               >
                 <span>Explore full technical breakdown &amp; architecture patterns</span>
                 <ArrowRight size={16} />
@@ -357,8 +367,8 @@ const Home = () => {
         {/* Contact CTA */}
         <section className="py-20 bg-background border-t border-border/60">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold tracking-wide text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs font-semibold tracking-wide text-primary-soft shadow-[0_0_16px_rgba(16,185,129,0.12)]">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
               <span>Typical Response Time: &lt; 24 Hours</span>
             </div>
 
@@ -380,7 +390,7 @@ const Home = () => {
               </Link>
               <a
                 href="mailto:munawarclaahi@gmail.com"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 transition-all text-sm font-medium"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-border rounded-xl text-foreground hover:bg-card hover:border-primary/50 hover:text-primary-soft transition-all text-sm font-medium"
               >
                 <span>munawarclaahi@gmail.com</span>
               </a>

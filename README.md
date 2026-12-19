@@ -12,7 +12,7 @@ A fast, accessible, and responsive personal portfolio showcasing modern full-sta
 
 ## Overview
 
-- **Live URL**: [https://munawar.dev](https://munawar.dev)
+- **Live URL**: [https://injo.so](https://injo.so)
 - **Role**: Full-Stack Developer
 - **Specialization**: React 18, TypeScript, PHP, Laravel, and MySQL
 - **Location**: Mogadishu, Somalia (UTC+3) — Available for Global Remote and Relocation
@@ -28,7 +28,16 @@ A fast, accessible, and responsive personal portfolio showcasing modern full-sta
   - **Backend**: PHP, Laravel (MVC architecture, RESTful API endpoints, request validation, authentication & authorization).
   - **Database**: MySQL (relational modeling, entity relationships, query optimization, joins).
 - **Asset Optimization**: High-efficiency WebP image pipeline reducing total asset payload from 7.45 MB to ~534 KB (>93% bandwidth savings).
-- **SEO & Social Sharing Ready**: Dynamic per-route metadata injection (`PageMeta`), canonical URLs, Open Graph card (`/og-image.png`), Twitter Card support, and semantic HTML5.
+- **SEO & Social Sharing Ready**: Dynamic per-route metadata injection (`PageMeta`), Schema.org JSON-LD (`Person`, `WebSite`, `WebPage` subtypes, `BreadcrumbList`), canonical URLs (`https://injo.so/`), Open Graph card (`/og-image.png`), Twitter Card support, and semantic HTML5.
+
+---
+
+## SEO & Rendering Architecture
+
+- **Client-Side Rendering (Vite + React 18)**: The home route (`/`) is eagerly loaded to eliminate landing-page `Suspense` layout shift (CLS) and accelerate LCP, while secondary routes remain lazy-loaded with `React.lazy`.
+- **Metadata & Canonicals (`PageMeta.tsx`)**: Dynamically synchronizes `<title>`, `<meta name="description">`, Open Graph/Twitter tags, `rel="canonical"`, and route-specific JSON-LD on navigation. Unknown routes (`*`) emit `noindex, nofollow` and strip canonical/OG URL tags to avoid soft-404 indexing conflicts.
+- **Static Sitemap & Robots**: `public/sitemap.xml` and `public/robots.txt` are maintained statically for the 5 fixed canonical routes (`/`, `/about`, `/projects`, `/skills`, `/contact`), avoiding unnecessary build-time crawler plugins.
+- **Prerendering Decision**: Because Googlebot executes JS and all 5 routes are indexed in Google Search Console, migrating to SSR/Next.js is unnecessary. If per-route social unfurling for non-JS scrapers becomes a priority, static per-route HTML shells or edge meta injection can be layered on without changing the React app.
 - **Strict Accessibility (WCAG)**: Keyboard skip-to-content navigation (`#main-content`), `:focus-visible` outlines, accessible touch targets (>= 44x44px), ARIA landmarks, and complete `prefers-reduced-motion` fallbacks.
 - **Responsive Design System**: Cohesive HSL-based dark mode tokens defined in CSS and integrated with Tailwind CSS utility classes across mobile, tablet, and desktop viewports.
 
@@ -178,11 +187,11 @@ The application is configured for continuous automated deployment on **Vercel**:
 
 For custom domain setup on Vercel:
 1. Connect the repository to your Vercel team account.
-2. Under Project Settings → Domains, bind `munawar.dev`.
+2. Under Project Settings → Domains, bind `injo.so`.
 3. Configure DNS records (CNAME or A records) with your registrar / Cloudflare.
 
 ---
 
 ## License
 
-Personal portfolio repository — [Munawar Abdullahi Hussein](https://munawar.dev). All rights reserved.
+Personal portfolio repository — [Munawar Abdullahi Hussein](https://injo.so). All rights reserved.

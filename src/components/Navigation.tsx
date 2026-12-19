@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const Navigation = () => {
   const location = useLocation();
@@ -70,9 +71,10 @@ const Navigation = () => {
           {/* Brand Logo */}
           <Link
             to="/"
-            className="text-xl font-bold text-primary hover:scale-105 transition-transform duration-300 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg py-1 px-1.5"
+            aria-label="Munawar — Home"
+            className="group inline-flex items-center hover:scale-[1.02] transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg py-1 px-1.5"
           >
-            Munawar
+            <BrandLogo size="md" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -84,14 +86,14 @@ const Navigation = () => {
                 aria-current={isActive(item.path) ? 'page' : undefined}
                 className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                   isActive(item.path)
-                    ? 'text-primary font-semibold'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
+                    ? 'text-primary-soft font-semibold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-primary/10'
                 }`}
               >
                 {item.name}
                 {isActive(item.path) && (
                   <span
-                    className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-primary rounded-full animate-fade-in"
+                    className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-primary rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-fade-in"
                     aria-hidden="true"
                   />
                 )}
@@ -107,7 +109,7 @@ const Navigation = () => {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors"
+              className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary-soft hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors"
             >
               {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
@@ -132,13 +134,21 @@ const Navigation = () => {
                 to={item.path}
                 aria-current={isActive(item.path) ? 'page' : undefined}
                 onClick={() => setIsMenuOpen(false)}
-                className={`flex items-center px-4 py-3 min-h-[44px] text-base font-medium rounded-xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                className={`flex items-center px-4 py-3 min-h-[44px] text-base font-medium rounded-lg transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                   isActive(item.path)
-                    ? 'text-primary bg-primary/10 border border-primary/20 font-semibold'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'
+                    ? 'text-primary-soft font-semibold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-primary/10'
                 }`}
               >
-                {item.name}
+                <span className="relative py-1">
+                  {item.name}
+                  {isActive(item.path) && (
+                    <span
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-fade-in"
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
               </Link>
             ))}
           </div>
