@@ -1,23 +1,45 @@
-import { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, Twitter, MessageSquare, Copy, Check, ExternalLink } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import { Mail, Phone, MapPin, Github, Linkedin, Twitter, MessageSquare, Copy, Check, Send, AlertCircle } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageMeta from '../components/PageMeta';
+import TurnstileWidget from '../components/TurnstileWidget';
+import {
+  CONTACT_LIMITS,
+  createIdempotencyKey,
+  resolveEmailApiEndpoint,
+  submitContactMessage,
+  validateContactFields,
+  type ContactFormValues,
+} from '../lib/contactApi';
+
+const INITIAL_FORM_DATA: ContactFormValues = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+};
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-
+  const [formData, setFormData] = useState<ContactFormValues>(INITIAL_FORM_DATA);
+  const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [acceptedId, setAcceptedId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
+  const submittingRef = useRef(false);
+  const idempotencyKeyRef = useRef<string>(createIdempotencyKey());
+  const statusHeadingRef = useRef<HTMLHeadingElement | null>(null);
+
   const emailAddress = "munawarclaahi@gmail.com";
   const phoneNumber = "+252 613697169";
+  const emailApiEndpoint = resolveEmailApiEndpoint();
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() || '';
 
   const handleCopy = (text: string, type: 'email' | 'phone') => {
     navigator.clipboard.writeText(text);
@@ -30,25 +52,115 @@ const Contact = () => {
     }
   };
 
+  const handleTurnstileTokenChange = useCallback((token: string) => {
+    setTurnstileToken(token);
+    if (token) {
+      setFieldErrors((prev) => {
+        if (!prev.turnstileToken) return prev;
+        const next = { ...prev };
+        delete next.turnstileToken;
+        return next;
+      });
+    }
+  }, []);
+
+  const handleTurnstileError = useCallback(() => {
+    setSubmitError('Verification widget failed to load. Please refresh the page or email me directly.');
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Prevent rapid duplicate submissions synchronously.
+    if (submittingRef.current) {
+      return;
+    }
+
+    setSubmitError(null);
+
+    const clientErrors = validateContactFields(formData);
+    if (turnstileSiteKey && !turnstileToken) {
+      clientErrors.turnstileToken = 'Please complete the verification challenge.';
+    }
+
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
+      setSubmitError('Please review the highlighted fields and try again.');
+      return;
+    }
+
+    submittingRef.current = true;
     setIsSubmitting(true);
+    setFieldErrors({});
 
-    const mailtoLink = `mailto:${emailAddress}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`;
-    window.location.href = mailtoLink;
+    try {
+      const result = await submitContactMessage({
+        values: formData,
+        honeypot,
+        turnstileToken: turnstileSiteKey ? turnstileToken : undefined,
+        idempotencyKey: idempotencyKeyRef.current,
+        endpoint: emailApiEndpoint,
+      });
 
-    setTimeout(() => {
-      setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      if (result.ok && result.status === 'accepted') {
+        setSubmitted(true);
+        setAcceptedId(result.id ?? null);
+        setFormData(INITIAL_FORM_DATA);
+        setHoneypot('');
+        setFieldErrors({});
+        setSubmitError(null);
+        // Rotate idempotency key for the next independent message.
+        idempotencyKeyRef.current = createIdempotencyKey();
+        if (turnstileSiteKey) {
+          setTurnstileResetSignal((prev) => prev + 1);
+        }
+        window.requestAnimationFrame(() => statusHeadingRef.current?.focus());
+        return;
+      }
+
+      if (result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
+        setFieldErrors(result.fieldErrors);
+      }
+      setSubmitError(
+        result.error || 'Unable to send your message right now. Please try again shortly or email me directly.',
+      );
+
+      // Reset Turnstile token after failed server verification so the visitor can retry cleanly.
+      if (turnstileSiteKey && (result.httpStatus === 403 || result.fieldErrors?.turnstileToken)) {
+        setTurnstileResetSignal((prev) => prev + 1);
+      }
+    } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
-    }, 600);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+
+    if (submitError) {
+      setSubmitError(null);
+    }
+  };
+
+  const handleWriteAnother = () => {
+    setSubmitted(false);
+    setAcceptedId(null);
+    setSubmitError(null);
+    setFieldErrors({});
+    idempotencyKeyRef.current = createIdempotencyKey();
   };
 
   const socialLinks = [
@@ -114,6 +226,7 @@ const Contact = () => {
                     <span>Send a Message</span>
                   </h2>
                   <button
+                    type="button"
                     onClick={() => handleCopy(emailAddress, 'email')}
                     className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-lg bg-muted hover:bg-primary/10 hover:text-primary-soft transition-colors border border-border"
                     title="Copy email to clipboard"
@@ -133,35 +246,76 @@ const Contact = () => {
                 </div>
 
                 {submitted ? (
-                  <div className="text-center py-12 space-y-4">
+                  <div className="text-center py-12 space-y-4" role="status" aria-live="polite">
                     <div className="w-16 h-16 bg-primary/15 rounded-full flex items-center justify-center mx-auto text-primary">
-                      <Check size={32} />
+                      <Check size={32} aria-hidden="true" />
                     </div>
-                    <h3 className="text-xl font-bold">Email Client Triggered</h3>
+                    <h3
+                      ref={statusHeadingRef}
+                      tabIndex={-1}
+                      className="text-xl font-bold focus:outline-none"
+                    >
+                      Message Accepted
+                    </h3>
                     <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                      Your default mail application should have opened with your draft pre-populated. If not, feel free to email me directly:
+                      Your message has been accepted by the mail service for delivery. I will review it and reply to the email address you provided.
                     </p>
-                    <div className="inline-flex items-center gap-2 p-3 rounded-lg bg-muted text-sm font-mono text-primary-soft font-semibold">
-                      {emailAddress}
-                      <button
-                        onClick={() => handleCopy(emailAddress, 'email')}
-                        className="p-1 hover:text-foreground"
-                        aria-label="Copy email address"
-                      >
-                        {copiedEmail ? <Check size={16} className="text-primary" /> : <Copy size={16} />}
-                      </button>
-                    </div>
+                    {acceptedId && (
+                      <p className="text-xs font-mono text-muted-foreground">
+                        Reference ID: <span className="text-primary-soft">{acceptedId}</span>
+                      </p>
+                    )}
                     <div>
                       <button
-                        onClick={() => setSubmitted(false)}
+                        type="button"
+                        onClick={handleWriteAnother}
                         className="text-primary-soft hover:text-primary-bright hover:underline text-sm font-medium mt-2"
                       >
-                        ← Write another message
+                        ← Send another message
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    {!emailApiEndpoint && (
+                      <div
+                        role="status"
+                        className="flex items-start gap-2.5 p-3.5 rounded-lg bg-muted border border-border text-xs text-muted-foreground"
+                      >
+                        <AlertCircle size={16} className="text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>
+                          Direct form submission is not yet configured in this environment. You can still email me directly at{' '}
+                          <a href={`mailto:${emailAddress}`} className="text-primary-soft hover:underline font-medium">
+                            {emailAddress}
+                          </a>.
+                        </span>
+                      </div>
+                    )}
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2.5 p-3.5 rounded-lg bg-destructive/10 border border-destructive/40 text-sm text-foreground"
+                      >
+                        <AlertCircle size={18} className="text-destructive shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{submitError}</span>
+                      </div>
+                    )}
+
+                    {/* Honeypot field to trap automated bots (hidden from humans and screen readers) */}
+                    <div className="sr-only" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        type="text"
+                        id="website"
+                        name="website"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
+
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label htmlFor="name" className="text-xs font-semibold text-foreground uppercase tracking-wider">
@@ -174,9 +328,21 @@ const Contact = () => {
                           value={formData.name}
                           onChange={handleChange}
                           required
-                          className="w-full px-4 py-2.5 bg-input border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-foreground placeholder-muted-foreground"
+                          maxLength={CONTACT_LIMITS.NAME_MAX}
+                          autoComplete="name"
+                          disabled={isSubmitting}
+                          aria-invalid={Boolean(fieldErrors.name)}
+                          aria-describedby={fieldErrors.name ? 'name-error' : undefined}
+                          className={`w-full px-4 py-2.5 bg-input border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-foreground placeholder-muted-foreground disabled:opacity-60 ${
+                            fieldErrors.name ? 'border-destructive' : 'border-border'
+                          }`}
                           placeholder="e.g. Sarah Jenkins"
                         />
+                        {fieldErrors.name && (
+                          <p id="name-error" className="text-xs text-destructive" role="alert">
+                            {fieldErrors.name}
+                          </p>
+                        )}
                       </div>
 
                       <div className="space-y-1.5">
@@ -190,9 +356,21 @@ const Contact = () => {
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          className="w-full px-4 py-2.5 bg-input border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-foreground placeholder-muted-foreground"
+                          maxLength={CONTACT_LIMITS.EMAIL_MAX}
+                          autoComplete="email"
+                          disabled={isSubmitting}
+                          aria-invalid={Boolean(fieldErrors.email)}
+                          aria-describedby={fieldErrors.email ? 'email-error' : undefined}
+                          className={`w-full px-4 py-2.5 bg-input border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-foreground placeholder-muted-foreground disabled:opacity-60 ${
+                            fieldErrors.email ? 'border-destructive' : 'border-border'
+                          }`}
                           placeholder="sarah@example.com"
                         />
+                        {fieldErrors.email && (
+                          <p id="email-error" className="text-xs text-destructive" role="alert">
+                            {fieldErrors.email}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -207,15 +385,31 @@ const Contact = () => {
                         value={formData.subject}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-2.5 bg-input border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-foreground placeholder-muted-foreground"
+                        maxLength={CONTACT_LIMITS.SUBJECT_MAX}
+                        disabled={isSubmitting}
+                        aria-invalid={Boolean(fieldErrors.subject)}
+                        aria-describedby={fieldErrors.subject ? 'subject-error' : undefined}
+                        className={`w-full px-4 py-2.5 bg-input border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-foreground placeholder-muted-foreground disabled:opacity-60 ${
+                          fieldErrors.subject ? 'border-destructive' : 'border-border'
+                        }`}
                         placeholder="Frontend Development / Project Inquiry"
                       />
+                      {fieldErrors.subject && (
+                        <p id="subject-error" className="text-xs text-destructive" role="alert">
+                          {fieldErrors.subject}
+                        </p>
+                      )}
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="message" className="text-xs font-semibold text-foreground uppercase tracking-wider">
-                        Project Details *
-                      </label>
+                      <div className="flex items-center justify-between gap-2">
+                        <label htmlFor="message" className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                          Project Details *
+                        </label>
+                        <span className="text-[11px] font-mono text-muted-foreground">
+                          {formData.message.length} / {CONTACT_LIMITS.MESSAGE_MAX}
+                        </span>
+                      </div>
                       <textarea
                         id="message"
                         name="message"
@@ -223,29 +417,52 @@ const Contact = () => {
                         onChange={handleChange}
                         required
                         rows={5}
-                        className="w-full px-4 py-2.5 bg-input border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none text-sm text-foreground placeholder-muted-foreground"
+                        maxLength={CONTACT_LIMITS.MESSAGE_MAX}
+                        disabled={isSubmitting}
+                        aria-invalid={Boolean(fieldErrors.message)}
+                        aria-describedby={fieldErrors.message ? 'message-error' : undefined}
+                        className={`w-full px-4 py-2.5 bg-input border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none text-sm text-foreground placeholder-muted-foreground disabled:opacity-60 ${
+                          fieldErrors.message ? 'border-destructive' : 'border-border'
+                        }`}
                         placeholder="Tell me about your goals, timelines, and technical requirements..."
                       />
+                      {fieldErrors.message && (
+                        <p id="message-error" className="text-xs text-destructive" role="alert">
+                          {fieldErrors.message}
+                        </p>
+                      )}
                     </div>
 
-                    <p className="text-xs text-muted-foreground">
-                      Note: Submitting will open your default email app with this message draft.
-                    </p>
+                    {turnstileSiteKey && (
+                      <div className="space-y-1.5">
+                        <TurnstileWidget
+                          siteKey={turnstileSiteKey}
+                          resetSignal={turnstileResetSignal}
+                          onTokenChange={handleTurnstileTokenChange}
+                          onError={handleTurnstileError}
+                        />
+                        {fieldErrors.turnstileToken && (
+                          <p className="text-xs text-destructive" role="alert">
+                            {fieldErrors.turnstileToken}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="w-full btn-hero inline-flex items-center justify-center gap-2 py-3 disabled:opacity-50"
+                      disabled={isSubmitting || !emailApiEndpoint}
+                      className="w-full btn-hero inline-flex items-center justify-center gap-2 py-3 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? (
                         <>
                           <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" aria-hidden="true" />
-                          <span>Preparing Email Draft...</span>
+                          <span>Sending Message...</span>
                         </>
                       ) : (
                         <>
-                          <ExternalLink size={18} aria-hidden="true" />
-                          <span>Draft Message in Email App</span>
+                          <Send size={18} aria-hidden="true" />
+                          <span>Send Message</span>
                         </>
                       )}
                     </button>
