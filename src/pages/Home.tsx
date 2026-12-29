@@ -46,7 +46,7 @@ const Home = () => {
   return (
     <PageTransition>
       <PageMeta
-        title="Munawar Abdullahi Hussein — Full-Stack Developer"
+        title="Munawar Abdullahi — Full-Stack Developer"
         description="Full-Stack Developer specializing in React, TypeScript, PHP, Laravel, and MySQL. Building modern, scalable, and user-focused web applications."
         pageType="ProfilePage"
       />
@@ -155,7 +155,7 @@ const Home = () => {
               {/* Right Column - Profile Image */}
               <div className="lg:col-span-5 flex justify-center animate-float">
                 <div className="relative">
-                  <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border-2 border-primary/60 shadow-[0_0_38px_rgba(16,185,129,0.20)] bg-card">
+                  <div className="w-64 sm:w-72 lg:w-80 aspect-[3/4] rounded-3xl overflow-hidden border-2 border-primary/60 shadow-[0_0_38px_rgba(16,185,129,0.20)] bg-card">
                     <img
                       src={munawar}
                       alt="Munawar Abdullahi Hussein — Full-Stack Developer portrait"
@@ -163,7 +163,7 @@ const Home = () => {
                       height={1184}
                       fetchPriority="high"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                   <div className="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl bg-card/95 backdrop-blur-md border border-primary/35 shadow-lg flex items-center gap-2">
@@ -342,7 +342,7 @@ const Home = () => {
                     <div>
                       <h3 className="font-bold text-foreground text-sm">{tech.name}</h3>
                       <div className="mt-1">
-                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-primary/10 text-primary-soft border border-primary/25">
+                        <span className="inline-block px-2.5 py-1 text-xs font-medium leading-5 rounded-full bg-primary/10 text-primary-soft border border-primary/25 whitespace-nowrap">
                           {tech.role}
                         </span>
                       </div>
