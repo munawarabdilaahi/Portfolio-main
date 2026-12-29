@@ -64,20 +64,6 @@ export const projects: Project[] = [
   },
   {
     id: 4,
-    title: "FlowPilot",
-    category: "Automation & Workflows",
-    role: "Frontend Developer",
-    description: "A no-code workflow automation interface allowing users to visually structure task routing, send notifications, and monitor operational pipelines.",
-    outcome: "Built accessible interactive UI for rapid workflow stage construction.",
-    image: flowPilot,
-    technologies: ["JavaScript", "HTML5", "CSS3", "DOM Manipulation"],
-    githubUrl: "https://github.com/munawarabdilaahi/FlowPilot-project",
-    liveUrl: "https://flow-pilot-project-ydqf.vercel.app",
-    featured: false,
-    type: "Frontend"
-  },
-  {
-    id: 5,
     title: "E-Commerce Store",
     category: "Retail & Culinary Products",
     role: "Frontend Developer",
